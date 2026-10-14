@@ -1,0 +1,2915 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampaignX — Complete Project Report</title>
+  <meta name="description"
+    content="Full technical and functional project report for CampaignX, an enterprise campaign management & ERP portal built with Next.js 16, React 19 and TypeScript." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <!-- PptxGenJS powers the "Download PPT" button (loaded on demand). -->
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-2: #f2f1fb;
+      --ink: #14121f;
+      --ink-2: #46425c;
+      --ink-3: #7a7690;
+      --line: #e6e4f2;
+      --brand: #6d28d9;
+      --brand-2: #8b5cf6;
+      --brand-soft: #ede9fe;
+      --accent: #0ea5e9;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --rose: #e11d48;
+      --shadow: 0 1px 2px rgba(20, 18, 31, .04), 0 8px 24px -8px rgba(20, 18, 31, .10);
+      --shadow-lg: 0 2px 4px rgba(20, 18, 31, .05), 0 24px 48px -16px rgba(20, 18, 31, .18);
+      --radius: 14px;
+      --sidebar-w: 292px;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0d0b16;
+      --surface: #151222;
+      --surface-2: #1c1830;
+      --ink: #f2f0fb;
+      --ink-2: #c3bfdb;
+      --ink-3: #8d88a8;
+      --line: #292440;
+      --brand: #a78bfa;
+      --brand-2: #c4b5fd;
+      --brand-soft: #241d3f;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px -8px rgba(0, 0, 0, .5);
+      --shadow-lg: 0 2px 4px rgba(0, 0, 0, .4), 0 24px 48px -16px rgba(0, 0, 0, .6);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 15.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    /* ---------- Scroll progress ---------- */
+    #progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--brand), var(--accent));
+      z-index: 100;
+      transition: width .12s linear;
+    }
+
+    /* ---------- Layout ---------- */
+    .layout {
+      display: grid;
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    /* ---------- Sidebar ---------- */
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-right: 1px solid var(--line);
+      padding: 26px 18px 40px;
+    }
+
+    aside::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    aside::-webkit-scrollbar-thumb {
+      background: var(--line);
+      border-radius: 8px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 0 8px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      flex: none;
+      background: linear-gradient(135deg, var(--brand), var(--accent));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 900;
+      font-size: 17px;
+      box-shadow: 0 6px 16px -6px var(--brand);
+    }
+
+    .brand-lockup b {
+      display: block;
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+
+    .brand-lockup span {
+      font-size: 11.5px;
+      color: var(--ink-3);
+      font-weight: 500;
+    }
+
+    nav.toc {
+      margin-top: 16px;
+    }
+
+    .toc-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--ink-3);
+      padding: 8px;
+    }
+
+    nav.toc a {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 9px;
+      border-radius: 9px;
+      text-decoration: none;
+      color: var(--ink-2);
+      font-size: 13.2px;
+      font-weight: 500;
+      margin-bottom: 1px;
+      border-left: 2px solid transparent;
+      transition: all .15s ease;
+    }
+
+    nav.toc a .num {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-3);
+      width: 18px;
+      flex: none;
+    }
+
+    nav.toc a:hover {
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+
+    nav.toc a.active {
+      background: var(--brand-soft);
+      color: var(--brand);
+      border-left-color: var(--brand);
+      font-weight: 600;
+    }
+
+    nav.toc a.active .num {
+      color: var(--brand);
+    }
+
+    .sidebar-actions {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 8px;
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font: 600 13px var(--sans);
+      cursor: pointer;
+      transition: all .16s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow);
+      border-color: var(--brand-2);
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 16px -8px var(--brand);
+    }
+
+    .btn.primary:hover {
+      box-shadow: 0 10px 22px -8px var(--brand);
+    }
+
+    .btn.block {
+      width: 100%;
+    }
+
+    .btn:disabled {
+      opacity: .6;
+      cursor: wait;
+      transform: none;
+    }
+
+    .btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* ---------- Main ---------- */
+    main {
+      padding: 40px clamp(22px, 4.5vw, 64px) 90px;
+      max-width: 1180px;
+    }
+
+    /* ---------- Cover ---------- */
+    .cover {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(140deg, #4c1d95 0%, #6d28d9 45%, #7c3aed 70%, #0ea5e9 130%);
+      color: #fff;
+      border-radius: 22px;
+      padding: clamp(34px, 5vw, 58px);
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 34px;
+    }
+
+    .cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(600px 260px at 88% -10%, rgba(255, 255, 255, .22), transparent 60%),
+        radial-gradient(420px 240px at 8% 110%, rgba(255, 255, 255, .12), transparent 60%);
+    }
+
+    .cover>* {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cover .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      opacity: .85;
+    }
+
+    .cover h1 {
+      font-size: clamp(34px, 5.4vw, 58px);
+      font-weight: 900;
+      letter-spacing: -.03em;
+      line-height: 1.06;
+      margin: 12px 0 14px;
+    }
+
+    .cover p.lead {
+      font-size: clamp(15px, 1.7vw, 18px);
+      max-width: 640px;
+      opacity: .93;
+      font-weight: 400;
+    }
+
+    .cover-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .cover-meta .chip {
+      background: rgba(255, 255, 255, .15);
+      border: 1px solid rgba(255, 255, 255, .25);
+      backdrop-filter: blur(6px);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .cover-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 11px;
+      margin-top: 30px;
+    }
+
+    .cover-actions .btn {
+      background: #fff;
+      color: #4c1d95;
+      border-color: transparent;
+    }
+
+    .cover-actions .btn.ghost {
+      background: rgba(255, 255, 255, .13);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, .35);
+    }
+
+    /* ---------- Sections ---------- */
+    section {
+      margin-bottom: 46px;
+      scroll-margin-top: 24px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--line);
+    }
+
+    .sec-head .idx {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand);
+      background: var(--brand-soft);
+      padding: 4px 9px;
+      border-radius: 7px;
+      flex: none;
+    }
+
+    h2 {
+      font-size: clamp(21px, 2.6vw, 27px);
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+
+    h3 {
+      font-size: 16.5px;
+      font-weight: 700;
+      margin: 22px 0 9px;
+      letter-spacing: -.01em;
+    }
+
+    h4 {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin: 14px 0 6px;
+      color: var(--ink-2);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    p {
+      margin-bottom: 12px;
+      color: var(--ink-2);
+    }
+
+    p.tight {
+      margin-bottom: 6px;
+    }
+
+    strong {
+      color: var(--ink);
+      font-weight: 650;
+    }
+
+    a.link {
+      color: var(--brand);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    a.link:hover {
+      text-decoration: underline;
+    }
+
+    ul.bullets,
+    ol.numbered {
+      margin: 0 0 14px 20px;
+      color: var(--ink-2);
+    }
+
+    ul.bullets li,
+    ol.numbered li {
+      margin-bottom: 6px;
+    }
+
+    ul.bullets li::marker {
+      color: var(--brand);
+    }
+
+    ol.numbered li::marker {
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    /* ---------- Cards / grids ---------- */
+    .grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .g2 {
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .g3 {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .g4 {
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 19px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h4 {
+      margin-top: 0;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .card .ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-size: 17px;
+      margin-bottom: 11px;
+    }
+
+    .card ul.bullets {
+      margin-bottom: 0;
+      font-size: 13.6px;
+    }
+
+    /* ---------- Stat tiles ---------- */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat .v {
+      font-size: 27px;
+      font-weight: 850;
+      letter-spacing: -.03em;
+      color: var(--brand);
+      font-family: var(--mono);
+    }
+
+    .stat .k {
+      font-size: 11.8px;
+      font-weight: 600;
+      color: var(--ink-3);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      margin-top: 2px;
+    }
+
+    /* ---------- Tables ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.4px;
+    }
+
+    thead th {
+      text-align: left;
+      padding: 11px 14px;
+      background: var(--surface-2);
+      font-size: 11.4px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--ink-2);
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink-2);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover td {
+      background: var(--surface-2);
+    }
+
+    td code,
+    p code,
+    li code,
+    .tag code {
+      font-family: var(--mono);
+      font-size: 12.2px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    /* ---------- Badges ---------- */
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.2px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .b-green {
+      background: rgba(16, 185, 129, .14);
+      color: #059669;
+    }
+
+    .b-blue {
+      background: rgba(14, 165, 233, .14);
+      color: #0284c7;
+    }
+
+    .b-amber {
+      background: rgba(245, 158, 11, .16);
+      color: #b45309;
+    }
+
+    .b-rose {
+      background: rgba(225, 29, 72, .13);
+      color: #be123c;
+    }
+
+    .b-brand {
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    html[data-theme="dark"] .b-green {
+      color: #34d399;
+    }
+
+    html[data-theme="dark"] .b-blue {
+      color: #38bdf8;
+    }
+
+    html[data-theme="dark"] .b-amber {
+      color: #fbbf24;
+    }
+
+    html[data-theme="dark"] .b-rose {
+      color: #fb7185;
+    }
+
+    /* ---------- Code block ---------- */
+    pre {
+      background: #14121f;
+      color: #e6e2f5;
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 12.4px;
+      line-height: 1.62;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid #262140;
+    }
+
+    pre .c {
+      color: #7f7a9e;
+    }
+
+    /* comment */
+    pre .k {
+      color: #c4b5fd;
+    }
+
+    /* keyword */
+    pre .s {
+      color: #6ee7b7;
+    }
+
+    /* string */
+    pre .f {
+      color: #7dd3fc;
+    }
+
+    /* function/path */
+    code {
+      font-family: var(--mono);
+    }
+
+    /* ---------- Callout ---------- */
+    .callout {
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+      border-radius: var(--radius);
+      padding: 14px 17px;
+      margin-bottom: 16px;
+      background: var(--brand-soft);
+      border: 1px solid var(--line);
+      font-size: 13.8px;
+      color: var(--ink-2);
+    }
+
+    .callout .c-ico {
+      font-size: 17px;
+      line-height: 1.2;
+    }
+
+    .callout b {
+      color: var(--ink);
+    }
+
+    .callout.warn {
+      background: rgba(245, 158, 11, .10);
+    }
+
+    .callout.ok {
+      background: rgba(16, 185, 129, .10);
+    }
+
+    /* ---------- Timeline ---------- */
+    .timeline {
+      position: relative;
+      margin-left: 8px;
+      padding-left: 26px;
+      border-left: 2px solid var(--line);
+    }
+
+    .tl-item {
+      position: relative;
+      padding-bottom: 20px;
+    }
+
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -33px;
+      top: 5px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 3px solid var(--brand);
+    }
+
+    .tl-item h4 {
+      margin: 0 0 3px;
+      color: var(--brand);
+      font-size: 12px;
+    }
+
+    .tl-item .tl-t {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+
+    .tl-item p {
+      margin: 3px 0 0;
+      font-size: 13.6px;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 2px solid var(--line);
+      color: var(--ink-3);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    /* ---------- Toast ---------- */
+    #toast {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: var(--bg);
+      padding: 12px 20px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: all .28s cubic-bezier(.2, .9, .3, 1);
+      z-index: 200;
+      max-width: 90vw;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1000px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+
+      nav.toc {
+        columns: 2;
+      }
+
+      main {
+        padding-top: 28px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      nav.toc {
+        columns: 1;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* ---------- Print ---------- */
+    @media print {
+
+      aside,
+      #progress,
+      #toast,
+      .cover-actions,
+      .sidebar-actions,
+      .no-print {
+        display: none !important;
+      }
+
+      .layout {
+        display: block;
+      }
+
+      main {
+        max-width: none;
+        padding: 0;
+      }
+
+      body {
+        background: #fff;
+        font-size: 11.5px;
+      }
+
+      .cover {
+        break-after: page;
+        box-shadow: none;
+      }
+
+      section {
+        break-inside: avoid-page;
+        margin-bottom: 26px;
+      }
+
+      .card,
+      .table-wrap,
+      .stat {
+        box-shadow: none;
+      }
+
+      pre {
+        white-space: pre-wrap;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="progress"></div>
+  <div id="toast"></div>
+
+  <div class="layout">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside>
+      <div class="brand-lockup">
+        <div class="brand-mark">CX</div>
+        <div>
+          <b>CampaignX</b>
+          <span>Project Report · v0.1.0</span>
+        </div>
+      </div>
+
+      <nav class="toc">
+        <div class="toc-label">Contents</div>
+        <a href="#s1"><span class="num">01</span> Executive Summary</a>
+        <a href="#s2"><span class="num">02</span> Project Overview</a>
+        <a href="#s3"><span class="num">03</span> Technology Stack</a>
+        <a href="#s4"><span class="num">04</span> System Architecture</a>
+        <a href="#s5"><span class="num">05</span> Project Structure</a>
+        <a href="#s6"><span class="num">06</span> Feature Modules</a>
+        <a href="#s7"><span class="num">07</span> Authentication &amp; Session</a>
+        <a href="#s8"><span class="num">08</span> RBAC &amp; Security</a>
+        <a href="#s9"><span class="num">09</span> Data Layer &amp; API</a>
+        <a href="#s10"><span class="num">10</span> Design System &amp; UI</a>
+        <a href="#s11"><span class="num">11</span> Animations &amp; UX</a>
+        <a href="#s12"><span class="num">12</span> Testing &amp; QA</a>
+        <a href="#s13"><span class="num">13</span> Configuration &amp; Setup</a>
+        <a href="#s14"><span class="num">14</span> Project Metrics</a>
+        <a href="#s15"><span class="num">15</span> Deployment</a>
+        <a href="#s16"><span class="num">16</span> Roadmap &amp; Future Scope</a>
+        <a href="#s17"><span class="num">17</span> Conclusion</a>
+        <a href="#s18"><span class="num">18</span> Appendix</a>
+      </nav>
+
+      <div class="sidebar-actions">
+        <button class="btn primary block" data-ppt>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Download PPT
+        </button>
+        <button class="btn block" data-print>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect x="6" y="14" width="12" height="8" />
+          </svg>
+          Save as PDF
+        </button>
+        <button class="btn block" data-theme-toggle>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <span data-theme-label>Dark mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ================= MAIN ================= -->
+    <main>
+
+      <!-- ===== COVER ===== -->
+      <header class="cover">
+        <div class="eyebrow">Project Documentation · Technical &amp; Functional Report</div>
+        <h1>CampaignX</h1>
+        <p class="lead">
+          An enterprise-grade <strong>campaign management &amp; ERP portal</strong> for planning, executing,
+          measuring and growing multi-channel marketing campaigns — built with Next.js 16, React 19,
+          TypeScript, a full role-based access control (RBAC) engine and a production-ready design system.
+        </p>
+        <div class="cover-meta">
+          <span class="chip">Next.js 16.4</span>
+          <span class="chip">React 19.3</span>
+          <span class="chip">TypeScript 5</span>
+          <span class="chip">Tailwind CSS 4</span>
+          <span class="chip">shadcn/ui</span>
+          <span class="chip">26,175 LOC</span>
+          <span class="chip">194 Source Files</span>
+          <span class="chip">23 Dashboard Modules</span>
+        </div>
+        <div class="cover-actions">
+          <button class="btn" data-ppt>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Download PowerPoint (.pptx)
+          </button>
+          <button class="btn ghost" data-print>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9" />
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+              <rect x="6" y="14" width="12" height="8" />
+            </svg>
+            Save as PDF
+          </button>
+        </div>
+      </header>
+
+      <!-- ===== 1. EXECUTIVE SUMMARY ===== -->
+      <section id="s1">
+        <div class="sec-head"><span class="idx">01</span>
+          <h2>Executive Summary</h2>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="v">194</div>
+            <div class="k">Source Files</div>
+          </div>
+          <div class="stat">
+            <div class="v">26,175</div>
+            <div class="k">Lines of Code</div>
+          </div>
+          <div class="stat">
+            <div class="v">23</div>
+            <div class="k">App Modules</div>
+          </div>
+          <div class="stat">
+            <div class="v">55</div>
+            <div class="k">Permissions</div>
+          </div>
+          <div class="stat">
+            <div class="v">6</div>
+            <div class="k">User Roles</div>
+          </div>
+          <div class="stat">
+            <div class="v">32</div>
+            <div class="k">UI Primitives</div>
+          </div>
+        </div>
+
+        <p>
+          <strong>CampaignX</strong> is a complete, front-to-back enterprise resource planning (ERP) portal
+          purpose-built for marketing and campaign operations teams. It consolidates the entire campaign
+          lifecycle — ideation, content production, approvals, multi-channel execution, lead capture,
+          analytics and reporting — into a single authenticated, permission-aware workspace.
+        </p>
+        <p>
+          The application ships as a fully working product today: with no backend configured it runs
+          entirely against a rich, realistic in-repo mock dataset, and it is architected so that pointing
+          it at a real REST backend (Laravel or otherwise) is a matter of setting a single environment
+          variable. Every data read and write flows through a <strong>service layer that enforces
+            authorization server-style (401/403 semantics)</strong>, so the security model demonstrated in
+          the UI is the same model the future API must honour.
+        </p>
+
+        <div class="callout ok">
+          <span class="c-ico">✅</span>
+          <div>
+            <b>Key outcome:</b> CampaignX delivers a production-grade frontend with 23 feature modules,
+            a 55-permission RBAC engine, 6 roles with data scoping, audit logging, an accessibility-minded
+            design system, animated dashboards and an automated Puppeteer test matrix — all in a single
+            Next.js 16 codebase that builds clean on React 19.
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 2. PROJECT OVERVIEW ===== -->
+      <section id="s2">
+        <div class="sec-head"><span class="idx">02</span>
+          <h2>Project Overview</h2>
+        </div>
+
+        <h3>2.1 Problem Statement</h3>
+        <p>
+          Marketing teams typically juggle campaigns, leads, content, creatives, emails, social posts,
+          approvals and reporting across many disconnected tools. The result is duplicated effort,
+          unclear ownership, no single view of campaign health, and security gaps when everyone has
+          access to everything. CampaignX solves this by unifying those concerns in one portal with
+          granular, role-based control over who can see and do what.
+        </p>
+
+        <h3>2.2 Objectives</h3>
+        <div class="grid g2">
+          <div class="card">
+            <div class="ico">🎯</div>
+            <h4>Single source of truth</h4>
+            <p>One workspace for campaigns, leads, contacts, organizations, tasks, content and channels.</p>
+          </div>
+          <div class="card">
+            <div class="ico">🛡️</div>
+            <h4>Security-first access</h4>
+            <p>RBAC enforced in the UI <em>and</em> the service layer, with per-user overrides and audit trails.</p>
+          </div>
+          <div class="card">
+            <div class="ico">⚡</div>
+            <h4>Instant, resilient UX</h4>
+            <p>TanStack Query caching, skeletons, optimistic flows and animated, role-aware dashboards.</p>
+          </div>
+          <div class="card">
+            <div class="ico">🔌</div>
+            <h4>Backend-ready</h4>
+            <p>Mock/API dual mode behind one typed API client — swap in the Laravel backend via env only.</p>
+          </div>
+        </div>
+
+        <h3>2.3 Scope</h3>
+        <ul class="bullets">
+          <li><strong>Public marketing site</strong> — landing page plus Product, Solutions, Features and Resources
+            pages.</li>
+          <li><strong>Authentication flows</strong> — login, forgot password, reset password, session persistence and
+            route guarding.</li>
+          <li><strong>Authenticated ERP workspace</strong> — 23 modules spanning pipeline, work management, creative,
+            insights and administration.</li>
+          <li><strong>Administration</strong> — user management, role editor, permission matrix, audit logs and
+            settings.</li>
+          <li><strong>Automation</strong> — Puppeteer-driven smoke tests and a full RBAC role test matrix.</li>
+        </ul>
+      </section>
+
+      <!-- ===== 3. TECHNOLOGY STACK ===== -->
+      <section id="s3">
+        <div class="sec-head"><span class="idx">03</span>
+          <h2>Technology Stack</h2>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>Technology</th>
+                <th>Version</th>
+                <th>Purpose in CampaignX</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge b-brand">Framework</span></td>
+                <td><strong>Next.js</strong> (App Router)</td>
+                <td>16.4.0</td>
+                <td>File-based routing, layouts, metadata, <code>force-dynamic</code> per-request rendering, Turbopack
+                  builds.</td>
+              </tr>
+              <tr>
+                <td><span class="badge b-brand">UI Library</span></td>
+                <td><strong>React</strong></td>
+                <td>19.3.0</td>
+                <td>Component model, hooks, <code>useSyncExternalStore</code> for the external session store.</td>
+              </tr>
+              <tr>
+                <td><span class="badge b-brand">Language</span></td>
+                <td><strong>TypeScript</strong></td>
+                <td>5.x</td>
+                <td>Strict typing across types, services, hooks and components; path alias <code>@/* → ./src/*</code>.
+                </td>
+              </tr>
+              <tr>
+                <td><span class="badge b-blue">Styling</span></td>
+                <td><strong>Tailwind CSS</strong></td>
+                <td>4.x</td>
+                <td>Utility-first styling with CSS-first config (<code>@theme inline</code>), custom semantic tokens
+                  &amp; keyframes.</td>
+              </tr>
+              <tr>
+                <td><span class="badge b-blue">Components</span></td>
+                <td><strong>shadcn/ui</strong> + <strong>Radix UI</strong></td>
+                <td>4.21 / 1.7</td>
+                <td>32 accessible primitives (dialogs, menus, tabs, tables…) in the <code>radix-nova</code> style.</td>
+              </tr>
+              <tr>
+                <td><span class="badge b-green">Data</span></td>
+                <td><strong>TanStack Query</strong></td>
+                <td>5.104</td>
+                <td>Client cache, loading/error states, session-scoped query keys, cache wipe on user switch.</td>
+              </tr>
+              <tr>
+                <td><span class="badge b-green">Tables</span></td>
+                <td><strong>TanStack Table</strong></td>
+                <td>9.2.6</td>
+                <td>Headless data tables powering list modules (filter, sort, pagination, export).</td>
+              </tr>
+              <tr>
+                <td><span class="badge b-green">Forms</span></td>
+                <td><strong>React Hook Form</strong> + <strong>Zod</strong></td>
+                <td>7.89 / 4.6</td>
+                <td>Schema-validated forms for auth, campaigns and leads (<code>@hookform/resolvers</code>).</td>
+              </tr>
+              <tr>
+                <td><span class="badge b-amber">Charts</span></td>
+                <td><strong>Recharts</strong></td>
+                <td>3.8.0</td>
+                <td>Dashboard performance charts, analytics overview, sparklines (wrapped in <code>ui/chart.tsx</code>).
+                </td>
+              </tr>
+              <tr>
+                <td><span class="badge b-amber">Motion</span></td>
+                <td><strong>Framer Motion</strong> + <strong>GSAP</strong></td>
+                <td>14.0 / 3.15</td>
+                <td>Page/card transitions, staggered entrances, animated counters and marketing scroll effects.</td>
+              </tr>
+              <tr>
+                <td><span class="badge b-rose">Feedback</span></td>
+                <td><strong>sonner</strong></td>
+                <td>2.0.8</td>
+                <td>Global toast notifications for mutation results and system events.</td>
+              </tr>
+              <tr>
+                <td><span class="badge b-rose">Icons</span></td>
+                <td><strong>lucide-react</strong></td>
+                <td>1.52</td>
+                <td>Consistent iconography across nav, cards, tables and marketing sections.</td>
+              </tr>
+              <tr>
+                <td><span class="badge b-rose">Theming</span></td>
+                <td><strong>next-themes</strong></td>
+                <td>0.4.6</td>
+                <td>Light/dark mode with no flash-of-wrong-theme (suppressHydrationWarning).</td>
+              </tr>
+              <tr>
+                <td><span class="badge b-blue">Dates</span></td>
+                <td><strong>date-fns</strong> + <strong>react-day-picker</strong></td>
+                <td>4.4 / 10.0</td>
+                <td>Calendar module, date formatting, audit timestamps.</td>
+              </tr>
+              <tr>
+                <td><span class="badge b-blue">Command UI</span></td>
+                <td><strong>cmdk</strong></td>
+                <td>1.1.1</td>
+                <td>Role-aware ⌘K command palette for fast navigation and actions.</td>
+              </tr>
+              <tr>
+                <td><span class="badge b-amber">QA</span></td>
+                <td><strong>Puppeteer-core</strong></td>
+                <td>25.12</td>
+                <td>Headless Chrome automation for the RBAC test matrix and smoke suites (dev-only).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== 4. ARCHITECTURE ===== -->
+      <section id="s4">
+        <div class="sec-head"><span class="idx">04</span>
+          <h2>System Architecture</h2>
+        </div>
+
+        <p>
+          CampaignX follows a strict <strong>layered architecture</strong>. Components never fetch data
+          directly and never compare roles; they call hooks, hooks call services, and services are the
+          single place where authorization, mock/API switching, audit logging and data scoping happen.
+          This mirrors how a real backend would behave, making the future API integration mechanical.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>Location</th>
+                <th>Responsibility</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1 · Routes</strong></td>
+                <td><code>src/app/**</code></td>
+                <td>App Router pages, route groups (<code>(auth)</code>, <code>(dashboard)</code>,
+                  <code>(marketing)</code>), layouts, loading states, metadata.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>2 · Containers</strong></td>
+                <td><code>src/components/&lt;module&gt;/**</code></td>
+                <td>Feature pages composed from UI primitives; stateless w.r.t. data fetching.</td>
+              </tr>
+              <tr>
+                <td><strong>3 · Hooks</strong></td>
+                <td><code>src/hooks/**</code></td>
+                <td>TanStack Query wrappers (<code>useCollection</code>, <code>useDashboard</code>,
+                  <code>useCampaigns</code>, <code>useModules</code>) with user-scoped query keys.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>4 · Services</strong></td>
+                <td><code>src/services/**</code></td>
+                <td>The authorization boundary: <code>requirePermission</code> / <code>assertPermission</code>, data
+                  scoping, audit records, mock/API branch.</td>
+              </tr>
+              <tr>
+                <td><strong>5 · API client</strong></td>
+                <td><code>src/lib/api/**</code></td>
+                <td>Typed <code>apiFetch</code> with bearer token, JSON handling and <code>ApiError</code> (401/403/…);
+                  endpoint registry.</td>
+              </tr>
+              <tr>
+                <td><strong>6 · Mocks</strong></td>
+                <td><code>src/mocks/**</code></td>
+                <td>In-memory dataset (users, pipeline, channels, ops, dashboard) used when
+                  <code>NEXT_PUBLIC_API_URL</code> is unset.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>4.1 Cross-cutting providers</h3>
+        <p>
+          A single <code>&lt;AppProviders&gt;</code> tree is mounted in the root layout:
+        </p>
+        <pre><span class="c">// src/providers/app-providers.tsx</span>
+&lt;ThemeProvider&gt;              <span class="c">// next-themes: light / dark</span>
+  &lt;QueryProvider&gt;             <span class="c">// TanStack Query client (cache wiped on session change)</span>
+    &lt;AuthProvider&gt;             <span class="c">// useSyncExternalStore(session) → { user, status, login, logout, can }</span>
+      &lt;MotionConfig reducedMotion=<span class="s">"user</span>&gt;
+        &lt;TooltipProvider&gt; &lt;Toaster /&gt; {children}
+      &lt;/MotionConfig&gt;
+    &lt;/AuthProvider&gt;
+  &lt;/QueryProvider&gt;
+&lt;/ThemeProvider&gt;</pre>
+
+        <h3>4.2 Request / render flow</h3>
+        <ol class="numbered">
+          <li>Browser requests a route (e.g. <code>/campaigns/cmp-1</code>).</li>
+          <li><code>RequireAuth</code> reads the pathname, resolves the required permission via longest-prefix match in
+            <code>ROUTE_RULES</code> and checks the session.
+          </li>
+          <li>No session → redirect to <code>/login</code>. Session without permission → rendered 403 state (never a
+            blank screen).</li>
+          <li>The module's container calls a hook, which calls the service.</li>
+          <li>The service calls <code>requirePermission()</code> (throws 401/403 if unauthorized), scopes data when the
+            role is scoped, then either serves mocks (with simulated latency) or calls <code>apiFetch</code>.</li>
+          <li>Mutations additionally call <code>recordAudit()</code>, writing an entry to the audit log module.</li>
+        </ol>
+
+        <div class="callout">
+          <span class="c-ico">ℹ️</span>
+          <div>
+            <b>Why <code>force-dynamic</code>?</b> Every route in CampaignX is time- and auth-dependent
+            (sessions, calendars, dashboards). Build-time prerendering would freeze values, so the root
+            layout opts into per-request rendering while client-side query caching keeps navigation instant.
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 5. PROJECT STRUCTURE ===== -->
+      <section id="s5">
+        <div class="sec-head"><span class="idx">05</span>
+          <h2>Project Structure</h2>
+        </div>
+
+        <pre>campaignx/
+├── <span class="k">public/</span>
+│   └── brand/                  <span class="c"># CampaignX logo + icon (SVG)</span>
+├── <span class="k">scripts/</span>                    <span class="c"># QA automation (Puppeteer) — 999 LOC</span>
+│   ├── smoke.mjs               <span class="c"># Route smoke test</span>
+│   ├── debug.mjs               <span class="c"># Dev debugging harness</span>
+│   ├── rbac-test.mjs           <span class="c"># Role matrix: dashboards, sidebar, 403s, scoping</span>
+│   └── rbac-admin-flows.mjs    <span class="c"># Admin flows: users, roles, permissions, audit</span>
+├── <span class="k">src/</span>
+│   ├── <span class="k">app/</span>                    <span class="c"># Next.js App Router (1,037 LOC)</span>
+│   │   ├── (auth)/             <span class="c"># login · forgot-password · reset-password</span>
+│   │   ├── (dashboard)/        <span class="c"># 23 authenticated modules + layouts/loadings</span>
+│   │   ├── (marketing)/        <span class="c"># landing · product · solutions · features · resources</span>
+│   │   ├── layout.tsx          <span class="c"># root layout, fonts, metadata, force-dynamic</span>
+│   │   ├── globals.css         <span class="c"># Tailwind v4 theme, tokens, keyframes</span>
+│   │   ├── loading.tsx         <span class="c"># route-level loading UI</span>
+│   │   └── not-found.tsx       <span class="c"># 404 page</span>
+│   ├── <span class="k">components/</span>             <span class="c"># 18,694 LOC</span>
+│   │   ├── ui/                 <span class="c"># 32 shadcn/Radix primitives</span>
+│   │   ├── dashboard/          <span class="c"># role-specific dashboards, stats, alerts</span>
+│   │   ├── campaigns/ leads/ contacts/ organizations/ tasks/ calendar/
+│   │   ├── content/ assets/ email-campaigns/ social-media/
+│   │   ├── analytics/ reports/ team/ approvals/ notifications/
+│   │   ├── users/ roles/ permissions/ audit-logs/ settings/ profile/
+│   │   ├── landing/            <span class="c"># 21 marketing sections</span>
+│   │   ├── layout/             <span class="c"># sidebar, header, command palette, RequireAuth</span>
+│   │   ├── tables/             <span class="c"># data-table + table factory</span>
+│   │   ├── common/             <span class="c"># Can, PageHeader, states, skeletons, badges</span>
+│   │   ├── charts/ animations/ branding/
+│   ├── <span class="k">constants/</span>              <span class="c"># nav, routes, permissions (55), channels</span>
+│   ├── <span class="k">hooks/</span>                  <span class="c"># useCollection, useDashboard, useCampaigns, useModules</span>
+│   ├── <span class="k">lib/</span>                    <span class="c"># api client, endpoints, session, permissions, gsap, export, format</span>
+│   ├── <span class="k">mocks/</span>                  <span class="c"># dashboard, people, pipeline, channels, ops</span>
+│   ├── <span class="k">providers/</span>              <span class="c"># app, theme, query, auth providers</span>
+│   ├── <span class="k">services/</span>               <span class="c"># 12 services + guards (1,242 LOC)</span>
+│   ├── <span class="k">types/</span>                  <span class="c"># domain model (437 LOC, 40+ types)</span>
+│   └── <span class="k">validations/</span>            <span class="c"># Zod schemas: auth, campaign, lead</span>
+├── .env.example                <span class="c"># NEXT_PUBLIC_API_URL</span>
+├── components.json             <span class="c"># shadcn config (radix-nova style)</span>
+├── next.config.ts              <span class="c"># Turbopack + Tailwind loader rule</span>
+└── tsconfig.json               <span class="c"># strict TS, @/* alias</span></pre>
+      </section>
+
+      <!-- ===== 6. FEATURE MODULES ===== -->
+      <section id="s6">
+        <div class="sec-head"><span class="idx">06</span>
+          <h2>Feature Modules</h2>
+        </div>
+
+        <p>CampaignX ships <strong>23 authenticated modules</strong> plus a full marketing site and auth flows. Every
+          module is permission-gated, list-driven and export-ready.</p>
+
+        <h3>6.1 Public site &amp; auth</h3>
+        <div class="grid g2">
+          <div class="card">
+            <h4>🌐 Marketing site</h4>
+            <p>Landing page + <code>/product</code>, <code>/solutions</code>, <code>/features</code>,
+              <code>/resources</code>. 21 animated sections (hero, problem→solution, feature grid, campaign showcase,
+              analytics &amp; reporting, role-based, security, trust, team, how-it-works, productivity, final CTA).
+            </p>
+          </div>
+          <div class="card">
+            <h4>🔐 Authentication</h4>
+            <p>Login with role-picker demo accounts, forgot-password and reset-password flows. Inactive/suspended
+              accounts are blocked from establishing a session. Session persists in <code>localStorage</code>.</p>
+          </div>
+        </div>
+
+        <h3>6.2 Pipeline</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Module</th>
+                <th>Route</th>
+                <th>Highlights</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Dashboard</strong></td>
+                <td><code>/dashboard</code></td>
+                <td>Role-specific dashboards, KPI stats grid, campaign performance chart, completion donut, campaign
+                  alerts, AI action cards, quick actions, upcoming activities, notifications card, right panel.</td>
+              </tr>
+              <tr>
+                <td><strong>Campaigns</strong></td>
+                <td><code>/campaigns</code>, <code>/campaigns/[id]</code></td>
+                <td>Create-campaign dialog, status/budget/channels, filters, detail view with performance metrics and
+                  completion slices.</td>
+              </tr>
+              <tr>
+                <td><strong>Leads</strong></td>
+                <td><code>/leads</code></td>
+                <td>Add-lead dialog, lead scoring, lifecycle status (new → contacted → qualified → proposal → won/lost),
+                  source tracking, owner scoping.</td>
+              </tr>
+              <tr>
+                <td><strong>Contacts</strong></td>
+                <td><code>/contacts</code></td>
+                <td>Contact directory with active/inactive/unsubscribed states.</td>
+              </tr>
+              <tr>
+                <td><strong>Organizations</strong></td>
+                <td><code>/organizations</code></td>
+                <td>Client / partner / prospect organization records.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>6.3 Work management</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Module</th>
+                <th>Route</th>
+                <th>Highlights</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tasks</strong></td>
+                <td><code>/tasks</code></td>
+                <td>Statuses (todo/in-progress/review/completed), priorities (low → urgent), assignees, due dates.</td>
+              </tr>
+              <tr>
+                <td><strong>Calendar</strong></td>
+                <td><code>/calendar</code></td>
+                <td>Month grid with events, schedules and reminders.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>6.4 Creative production</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Module</th>
+                <th>Route</th>
+                <th>Highlights</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Content</strong></td>
+                <td><code>/content</code></td>
+                <td>Content types (campaign copy, social post, email, landing page, ad copy) with draft → review →
+                  approved → published → archived workflow.</td>
+              </tr>
+              <tr>
+                <td><strong>Assets</strong></td>
+                <td><code>/assets</code></td>
+                <td>Image / video / document / brand asset library.</td>
+              </tr>
+              <tr>
+                <td><strong>Email Campaigns</strong></td>
+                <td><code>/email-campaigns</code></td>
+                <td>Draft / scheduled / sending / sent / paused states, performance stats.</td>
+              </tr>
+              <tr>
+                <td><strong>Social Media</strong></td>
+                <td><code>/social-media</code></td>
+                <td>Post composer with draft / scheduled / published states across channels.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>6.5 Insights</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Module</th>
+                <th>Route</th>
+                <th>Highlights</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Analytics</strong></td>
+                <td><code>/analytics</code></td>
+                <td>Channel and campaign performance, conversion metrics, sparklines.</td>
+              </tr>
+              <tr>
+                <td><strong>Reports</strong></td>
+                <td><code>/reports</code></td>
+                <td>Report library with types (campaign, lead, channel, team, audit, financial) and <strong>CSV
+                    export</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>6.6 Workspace &amp; administration</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Module</th>
+                <th>Route</th>
+                <th>Highlights</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Team</strong></td>
+                <td><code>/team</code></td>
+                <td>Team members with roles, workload and approval responsibilities.</td>
+              </tr>
+              <tr>
+                <td><strong>Approvals</strong></td>
+                <td><code>/approvals</code></td>
+                <td>Approval queue (campaign, content, budget, asset) with approve / reject / request-changes.</td>
+              </tr>
+              <tr>
+                <td><strong>Notifications</strong></td>
+                <td><code>/notifications</code></td>
+                <td>Typed notifications (lead, approval, task, budget, report, campaign).</td>
+              </tr>
+              <tr>
+                <td><strong>Users</strong></td>
+                <td><code>/users</code></td>
+                <td>User CRUD, status management, role assignment, per-user permission grants/revokes.</td>
+              </tr>
+              <tr>
+                <td><strong>Roles</strong></td>
+                <td><code>/roles</code></td>
+                <td>Role editor with detail dialog, permission counts and user distribution.</td>
+              </tr>
+              <tr>
+                <td><strong>Permissions</strong></td>
+                <td><code>/permissions</code></td>
+                <td>Full permission matrix grouped by module (21 groups / 55 permissions).</td>
+              </tr>
+              <tr>
+                <td><strong>Audit Logs</strong></td>
+                <td><code>/audit-logs</code></td>
+                <td>Security-relevant action trail: actor, action, module, record, timestamp, IP, status.</td>
+              </tr>
+              <tr>
+                <td><strong>Settings</strong></td>
+                <td><code>/settings</code></td>
+                <td>Workspace configuration (admin/super-admin only).</td>
+              </tr>
+              <tr>
+                <td><strong>Profile</strong></td>
+                <td><code>/profile</code></td>
+                <td>Signed-in user profile (any authenticated user).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== 7. AUTH ===== -->
+      <section id="s7">
+        <div class="sec-head"><span class="idx">07</span>
+          <h2>Authentication &amp; Session Management</h2>
+        </div>
+
+        <p>
+          Session state lives in a framework-agnostic store in <code>src/lib/session.ts</code> — outside
+          React — so the service layer (the stand-in for backend authorization) can read the current user
+          without a component tree. The <code>AuthProvider</code> subscribes to it via
+          <code>useSyncExternalStore</code>.
+        </p>
+
+        <div class="grid g2">
+          <div class="card">
+            <h4>Storage keys</h4>
+            <ul class="bullets">
+              <li><code>campaignx.session</code> — signed-in user + token</li>
+              <li><code>campaignx.token</code> — bearer token for <code>apiFetch</code></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Behaviour</h4>
+            <ul class="bullets">
+              <li>Lazily rehydrates from <code>localStorage</code> on first read</li>
+              <li>Dispatches <code>cx:session-changed</code> + notifies subscribers on any change</li>
+              <li>In mock mode the user table is the source of truth, so role/status changes apply immediately</li>
+              <li>Server snapshot returns <code>undefined</code> → guards show a loading state instead of flashing a
+                redirect</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>7.1 Login pipeline</h3>
+        <ol class="numbered">
+          <li>User submits email/password on <code>/login</code> (React Hook Form + Zod validation).</li>
+          <li><code>authService.login()</code> matches against the user table (mock) or POSTs to
+            <code>/api/auth/login</code> (API mode).
+          </li>
+          <li>Inactive/suspended accounts are rejected: <em>"This account is deactivated or suspended."</em></li>
+          <li>On success a token is stored, <code>writeSession()</code> persists the user and notifies the app.</li>
+          <li>TanStack Query cache is cleared on session change, and query keys are additionally scoped to
+            <code>[userId, role]</code> — one user's cached data can never be served to another.
+          </li>
+        </ol>
+      </section>
+
+      <!-- ===== 8. RBAC ===== -->
+      <section id="s8">
+        <div class="sec-head"><span class="idx">08</span>
+          <h2>Role-Based Access Control &amp; Security</h2>
+        </div>
+
+        <p>
+          RBAC is the backbone of CampaignX. <strong>Every permission decision flows through a single
+            engine</strong> (<code>src/lib/permissions.ts</code>) — the <code>&lt;Can/&gt;</code> component,
+          the route guard and every service method call it. Components are forbidden from comparing
+          <code>user.role === "…"</code> directly.
+        </p>
+
+        <h3>8.1 The six roles</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Role</th>
+                <th>Key</th>
+                <th>Permissions</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge b-rose">Super Admin</span></td>
+                <td><code>super-admin</code></td>
+                <td>55 (all)</td>
+                <td>Full access to every module, role and permission. Locked to full access — the root of the hierarchy
+                  cannot be locked out.</td>
+              </tr>
+              <tr>
+                <td><span class="badge b-amber">Admin</span></td>
+                <td><code>admin</code></td>
+                <td>52</td>
+                <td>Broad operational access, but <em>not</em> the Super Admin reserves: <code>roles.manage</code>,
+                  <code>users.delete</code>, <code>settings.update</code>.
+                </td>
+              </tr>
+              <tr>
+                <td><span class="badge b-blue">Campaign Manager</span></td>
+                <td><code>campaign-manager</code></td>
+                <td>35</td>
+                <td>Creates and manages campaigns, teams and tasks; holds approvals + <code>assign</code>.</td>
+              </tr>
+              <tr>
+                <td><span class="badge b-blue">Marketing Manager</span></td>
+                <td><code>marketing-manager</code></td>
+                <td>34</td>
+                <td>Manages campaigns, content, channels and leads; owns email + social channels.</td>
+              </tr>
+              <tr>
+                <td><span class="badge b-green">Team Member</span></td>
+                <td><code>team-member</code></td>
+                <td>15</td>
+                <td>Access to assigned campaigns and tasks. <strong>Data-scoped</strong>: only sees records assigned to
+                  them.</td>
+              </tr>
+              <tr>
+                <td><span class="badge b-brand">Viewer</span></td>
+                <td><code>viewer</code></td>
+                <td>17</td>
+                <td>Read-only access across the workspace — zero mutation buttons.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>8.2 Permission model</h3>
+        <p>
+          <strong>55 permissions</strong> across <strong>21 groups</strong>, following the pattern
+          <code>module.action</code> (<code>view</code>, <code>create</code>, <code>update</code>,
+          <code>delete</code>, plus <code>manage</code>, <code>export</code> and cross-cutting verbs
+          <code>approve</code>, <code>export</code>, <code>assign</code>, <code>publish</code>,
+          <code>archive</code>).
+        </p>
+        <pre><span class="c">// Effective permissions = role permissions + user grants − user revokes</span>
+<span class="k">export function</span> <span class="f">effectivePermissions</span>(user) {
+  <span class="k">if</span> (!user) <span class="k">return</span> [];
+  <span class="k">if</span> (user.role === <span class="s">"super-admin"</span>) <span class="k">return</span> [...ALL_PERMISSIONS];  <span class="c">// locked</span>
+  <span class="k">const</span> merged = <span class="k">new</span> Set(ROLE_PERMISSIONS[user.role] ?? []);
+  <span class="k">for</span> (<span class="k">const</span> g <span class="k">of</span> user.grants ?? []) merged.add(g);      <span class="c">// per-user grants</span>
+  <span class="k">for</span> (<span class="k">const</span> r <span class="k">of</span> user.revokes ?? []) merged.delete(r);   <span class="c">// per-user revokes</span>
+  <span class="k">return</span> [...merged];
+}</pre>
+
+        <h3>8.3 Four enforcement layers</h3>
+        <div class="grid g2">
+          <div class="card">
+            <div class="ico">1️⃣</div>
+            <h4>Navigation</h4>
+            <p>Sidebar items carry a required permission and simply don't render without it.</p>
+          </div>
+          <div class="card">
+            <div class="ico">2️⃣</div>
+            <h4>Route guard</h4>
+            <p><code>RequireAuth</code> resolves the path → permission via <code>ROUTE_RULES</code> (longest prefix
+              wins) and blocks direct URL access with a 403 state.</p>
+          </div>
+          <div class="card">
+            <div class="ico">3️⃣</div>
+            <h4>UI conditionals</h4>
+            <p><code>&lt;Can permission="…"&gt;</code> hides mutation buttons from unauthorized users.</p>
+          </div>
+          <div class="card">
+            <div class="ico">4️⃣</div>
+            <h4>Service layer</h4>
+            <p>Every service method calls <code>requirePermission()</code> / <code>assertPermission()</code> before
+              touching data — throws <code>ApiError</code> with 401/403 status, so bypassing the UI is impossible.</p>
+          </div>
+        </div>
+
+        <h3>8.4 Route → permission map</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Route prefix</th>
+                <th>Required permission</th>
+                <th>Route prefix</th>
+                <th>Required permission</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>/dashboard</code></td>
+                <td><code>dashboard.view</code></td>
+                <td><code>/analytics</code></td>
+                <td><code>analytics.view</code></td>
+              </tr>
+              <tr>
+                <td><code>/campaigns</code></td>
+                <td><code>campaigns.view</code></td>
+                <td><code>/reports</code></td>
+                <td><code>reports.view</code></td>
+              </tr>
+              <tr>
+                <td><code>/leads</code></td>
+                <td><code>leads.view</code></td>
+                <td><code>/team</code></td>
+                <td><code>team.view</code></td>
+              </tr>
+              <tr>
+                <td><code>/contacts</code></td>
+                <td><code>contacts.view</code></td>
+                <td><code>/approvals</code></td>
+                <td><code>approvals.view</code></td>
+              </tr>
+              <tr>
+                <td><code>/organizations</code></td>
+                <td><code>organizations.view</code></td>
+                <td><code>/notifications</code></td>
+                <td><code>notifications.view</code></td>
+              </tr>
+              <tr>
+                <td><code>/tasks</code></td>
+                <td><code>tasks.view</code></td>
+                <td><code>/users</code></td>
+                <td><code>users.view</code></td>
+              </tr>
+              <tr>
+                <td><code>/calendar</code></td>
+                <td><code>calendar.view</code></td>
+                <td><code>/roles</code>, <code>/permissions</code></td>
+                <td><code>roles.view</code></td>
+              </tr>
+              <tr>
+                <td><code>/content</code></td>
+                <td><code>content.view</code></td>
+                <td><code>/audit-logs</code></td>
+                <td><code>audit.view</code></td>
+              </tr>
+              <tr>
+                <td><code>/assets</code></td>
+                <td><code>assets.view</code></td>
+                <td><code>/settings</code></td>
+                <td><code>settings.view</code></td>
+              </tr>
+              <tr>
+                <td><code>/email-campaigns</code></td>
+                <td><code>email.view</code></td>
+                <td><code>/profile</code></td>
+                <td>authenticated session only</td>
+              </tr>
+              <tr>
+                <td><code>/social-media</code></td>
+                <td><code>social.view</code></td>
+                <td></td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>8.5 Data scoping &amp; audit trail</h3>
+        <ul class="bullets">
+          <li><strong>Scoping:</strong> scoped roles (Team Member) only ever receive records owned/assigned to them —
+            applied in the service layer via <code>scopeToUser()</code>, not in components.</li>
+          <li><strong>Audit logging:</strong> <code>recordAudit()</code> writes actor, action, module, record,
+            timestamp, IP and status to the audit log (bounded to 60 in-memory entries).</li>
+          <li><strong>Session-aware invalidation:</strong> role/permission changes call
+            <code>refreshSessionUser()</code> so the new authorization state applies immediately.
+          </li>
+          <li><strong>Dev-only probe:</strong> <code>window.__cxAssert</code> / <code>__cxUserService</code> are exposed
+            in development so the automated tests can assert that the <em>service layer</em> rejects unauthorized calls.
+            Never present in production builds.</li>
+        </ul>
+      </section>
+
+      <!-- ===== 9. DATA LAYER ===== -->
+      <section id="s9">
+        <div class="sec-head"><span class="idx">09</span>
+          <h2>Data Layer &amp; API Integration</h2>
+        </div>
+
+        <p>
+          CampaignX runs in one of two modes, decided solely by <code>NEXT_PUBLIC_API_URL</code>:
+        </p>
+        <div class="grid g2">
+          <div class="card">
+            <h4>🟣 Mock mode (default)</h4>
+            <p>Env var unset → the app serves a rich in-repo dataset with simulated latency (<code>mockDelay</code>,
+              150–650 ms) so loading states stay honest. The frontend is <strong>100% usable</strong> today.</p>
+          </div>
+          <div class="card">
+            <h4>🔵 API mode</h4>
+            <p>Env var set → all calls go through <code>apiFetch</code> to the registered REST endpoints with bearer
+              auth, JSON handling and typed <code>ApiError</code> status codes. No component changes required.</p>
+          </div>
+        </div>
+
+        <h3>9.1 Endpoint registry</h3>
+        <p>All backend routes live in one file — <code>src/lib/api/endpoints.ts</code> — so the base URL is swapped via
+          env only:</p>
+        <pre>auth (login · logout · me · forgot-password · reset-password)
+dashboard (stats · performance · activities)
+campaigns (list · byId)      leads · contacts · organizations
+tasks · content · assets     email-campaigns · social-posts
+analytics · reports · team   approvals · notifications
+users · roles · audit-logs</pre>
+
+        <h3>9.2 Mock dataset</h3>
+        <div class="stats">
+          <div class="stat">
+            <div class="v">20</div>
+            <div class="k">Users / People</div>
+          </div>
+          <div class="stat">
+            <div class="v">48</div>
+            <div class="k">Pipeline Records</div>
+          </div>
+          <div class="stat">
+            <div class="v">26</div>
+            <div class="k">Ops Records</div>
+          </div>
+          <div class="stat">
+            <div class="v">5</div>
+            <div class="k">Mock Modules</div>
+          </div>
+        </div>
+
+        <h3>9.3 Caching strategy</h3>
+        <ul class="bullets">
+          <li><code>useCollection(key, fetcher)</code> is the standard read path — it appends
+            <code>[userId, role]</code> to every query key.
+          </li>
+          <li>The QueryProvider clears the entire cache on every session change.</li>
+          <li>Combined, these guarantee <strong>no cross-user data leakage</strong> through the cache.</li>
+          <li>Mutations revalidate the affected collections for consistent views across modules.</li>
+        </ul>
+      </section>
+
+      <!-- ===== 10. DESIGN SYSTEM ===== -->
+      <section id="s10">
+        <div class="sec-head"><span class="idx">10</span>
+          <h2>Design System &amp; UI Library</h2>
+        </div>
+
+        <p>
+          The UI is built on <strong>32 shadcn/ui primitives</strong> (Radix <code>radix-nova</code> style)
+          sitting on Tailwind CSS 4 with a CSS-first theme. Customization happens in
+          <code>globals.css</code> via <code>@theme inline</code>, not a JS config file.
+        </p>
+
+        <h4>Component inventory</h4>
+        <p>
+          <span class="badge b-brand">accordion</span> <span class="badge b-brand">alert</span>
+          <span class="badge b-brand">alert-dialog</span> <span class="badge b-brand">avatar</span>
+          <span class="badge b-brand">badge</span> <span class="badge b-brand">breadcrumb</span>
+          <span class="badge b-brand">button</span> <span class="badge b-brand">calendar</span>
+          <span class="badge b-brand">card</span> <span class="badge b-brand">chart</span>
+          <span class="badge b-brand">checkbox</span> <span class="badge b-brand">collapsible</span>
+          <span class="badge b-brand">command</span> <span class="badge b-brand">dialog</span>
+          <span class="badge b-brand">dropdown-menu</span> <span class="badge b-brand">input</span>
+          <span class="badge b-brand">input-group</span> <span class="badge b-brand">label</span>
+          <span class="badge b-brand">popover</span> <span class="badge b-brand">progress</span>
+          <span class="badge b-brand">radio-group</span> <span class="badge b-brand">scroll-area</span>
+          <span class="badge b-brand">select</span> <span class="badge b-brand">separator</span>
+          <span class="badge b-brand">sheet</span> <span class="badge b-brand">skeleton</span>
+          <span class="badge b-brand">sonner</span> <span class="badge b-brand">switch</span>
+          <span class="badge b-brand">table</span> <span class="badge b-brand">tabs</span>
+          <span class="badge b-brand">textarea</span> <span class="badge b-brand">tooltip</span>
+        </p>
+
+        <h3>10.1 Semantic tokens</h3>
+        <p>Beyond the standard shadcn palette, CampaignX defines business-semantic tokens so status colors are
+          consistent everywhere:</p>
+        <ul class="bullets">
+          <li><code>--success</code> / <code>--warning</code> / <code>--danger</code> / <code>--info</code> (+ their
+            foreground variants)</li>
+          <li><code>--surface</code> for elevated panels, plus layered <code>--shadow-card</code> and
+            <code>--shadow-card-hover</code>
+          </li>
+          <li>Custom keyframes <code>cx-float</code> and <code>cx-pulse-soft</code> for ambient motion</li>
+          <li>Radius scale (<code>--radius-sm</code> … <code>--radius-4xl</code>) derived from a single base variable
+          </li>
+        </ul>
+
+        <h3>10.2 Reusable feature patterns</h3>
+        <div class="grid g2">
+          <div class="card">
+            <h4>tables/</h4>
+            <p><code>data-table.tsx</code> + <code>table-factory.ts</code> — a headless TanStack Table wrapper with
+              search, filter, sort, pagination and CSV export, reused by every list module.</p>
+          </div>
+          <div class="card">
+            <h4>common/</h4>
+            <p><code>&lt;Can/&gt;</code>, <code>PageHeader</code>, page states (empty/error/403), loading skeletons,
+              <code>StatusBadge</code> and <code>UserChip</code> for consistent rendering.
+            </p>
+          </div>
+          <div class="card">
+            <h4>layout/</h4>
+            <p>Persistent <code>sidebar</code> (permission-filtered groups), <code>header</code>, ⌘K
+              <code>command-palette</code> and the <code>RequireAuth</code> guard.
+            </p>
+          </div>
+          <div class="card">
+            <h4>charts/</h4>
+            <p><code>chart.tsx</code> wrapper around Recharts with theme-aware colors, plus <code>sparkline.tsx</code>
+              for inline trends.</p>
+          </div>
+        </div>
+
+        <h3>10.3 Accessibility</h3>
+        <ul class="bullets">
+          <li>Radix primitives provide correct ARIA roles, focus traps and keyboard interaction out of the box.</li>
+          <li><code>reducedMotion="user"</code> respects the OS "reduce motion" preference globally.</li>
+          <li>Tooltip delays, toast announcements (sonner <code>richColors</code>) and visible focus rings throughout.
+          </li>
+        </ul>
+      </section>
+
+      <!-- ===== 11. ANIMATIONS ===== -->
+      <section id="s11">
+        <div class="sec-head"><span class="idx">11</span>
+          <h2>Animations &amp; UX</h2>
+        </div>
+        <div class="grid g2">
+          <div class="card">
+            <h4>🎬 Framer Motion</h4>
+            <p>Page and card transitions, staggered list entrances, layout animations for tabs/dialogs — all wrapped in
+              a global <code>MotionConfig</code> with a uniform 0.2 s transition and user-respected reduced motion.</p>
+          </div>
+          <div class="card">
+            <h4>✨ GSAP</h4>
+            <p>Scroll-driven effects on the marketing site (hero reveals, parallax, section transitions) via a
+              centralised <code>lib/gsap.ts</code> helper.</p>
+          </div>
+          <div class="card">
+            <h4>🔢 Animated numbers</h4>
+            <p><code>animated-number.tsx</code> counts KPI values up on mount so dashboard stats feel alive without
+              being distracting.</p>
+          </div>
+          <div class="card">
+            <h4>💠 Honest loading states</h4>
+            <p>Route-level <code>loading.tsx</code> files, skeleton components per module and <code>mockDelay()</code>
+              simulation keep loading UI truthful rather than instant-flash.</p>
+          </div>
+          <div class="card">
+            <h4>🔔 Feedback</h4>
+            <p>Global sonner toasts (top-right, rich colors, closable) confirm every mutation; inline status badges
+              carry state consistently.</p>
+          </div>
+          <div class="card">
+            <h4>⚡ Performance</h4>
+            <p>Turbopack builds, code-split dynamic imports (dev probe), query caching and memoised permission sets
+              (<code>Set</code> lookups for dozens of <code>can()</code> calls per render).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 12. TESTING ===== -->
+      <section id="s12">
+        <div class="sec-head"><span class="idx">12</span>
+          <h2>Testing &amp; Quality Assurance</h2>
+        </div>
+
+        <p>
+          Quality is enforced through <strong>Puppeteer-core automation</strong> (driving the locally
+          installed Chrome) across 4 scripts totalling <strong>999 lines</strong>.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Script</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>rbac-test.mjs</code></td>
+                <td><strong>Role test matrix (§43).</strong> For every role: login via the demo role picker, distinct
+                  role-specific dashboard markers, permission-driven sidebar, direct-URL route protection (403 states),
+                  data scoping (Team Member sees fewer rows than Admin), role-aware command palette, viewer has no
+                  mutation buttons, service-layer authorization rejects unauthorized calls, 401 redirect when signed
+                  out, and zero page errors.</td>
+              </tr>
+              <tr>
+                <td><code>rbac-admin-flows.mjs</code></td>
+                <td>Admin journeys: user CRUD, role editing, permission grants/revokes, audit-log verification.</td>
+              </tr>
+              <tr>
+                <td><code>smoke.mjs</code></td>
+                <td>Route smoke test — every route renders without console errors.</td>
+              </tr>
+              <tr>
+                <td><code>debug.mjs</code></td>
+                <td>Dev debugging harness for inspecting state in a live session.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>12.1 What the RBAC matrix asserts</h3>
+        <ul class="bullets">
+          <li>Login works for each of the 6 roles</li>
+          <li>Each role's dashboard shows its own markers (and not others')</li>
+          <li>Sidebar contains exactly the permitted entries</li>
+          <li>Direct URL access to unauthorized routes renders a 403 state</li>
+          <li>Data scoping: scoped roles see fewer rows than admins</li>
+          <li>Command palette adapts to the signed-in role</li>
+          <li>Viewers see no mutation buttons</li>
+          <li><strong>Service-layer</strong> calls are rejected with 401/403, not just hidden in the UI</li>
+          <li>Signed-out users are redirected (401)</li>
+          <li>Zero uncaught page errors across all tested routes</li>
+        </ul>
+
+        <h3>12.2 Static quality</h3>
+        <ul class="bullets">
+          <li><code>npm run lint</code> — ESLint 9 with <code>eslint-config-next</code>.</li>
+          <li>Strict TypeScript (<code>strict: true</code>, <code>noEmit</code>) across 26k+ lines.</li>
+          <li>Zod schemas validating auth, campaign and lead inputs at the form boundary.</li>
+        </ul>
+      </section>
+
+      <!-- ===== 13. CONFIGURATION ===== -->
+      <section id="s13">
+        <div class="sec-head"><span class="idx">13</span>
+          <h2>Configuration &amp; Setup</h2>
+        </div>
+
+        <h3>13.1 Getting started</h3>
+        <pre><span class="c"># 1 · Install dependencies</span>
+npm install
+
+<span class="c"># 2 · (Optional) point at the backend — leave empty for mock mode</span>
+cp .env.example .env.local
+<span class="c"># NEXT_PUBLIC_API_URL=https://api.example.com</span>
+
+<span class="c"># 3 · Run</span>
+npm run dev        <span class="c"># http://localhost:3000</span>
+npm run build      <span class="c"># production build</span>
+npm run start      <span class="c"># serve the production build</span>
+npm run lint       <span class="c"># ESLint</span></pre>
+
+        <h3>13.2 Environment variables</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Variable</th>
+                <th>Required</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>NEXT_PUBLIC_API_URL</code></td>
+                <td>No</td>
+                <td>Backend base URL. <strong>Leave empty</strong> to run against the built-in mock dataset; set it to
+                  switch the entire app to the Laravel REST API.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>13.3 Build configuration</h3>
+        <ul class="bullets">
+          <li><strong>next.config.ts</strong> — Turbopack with a CSS rule wiring <code>@tailwindcss/turbopack</code>; a
+            comment documents the <code>force-dynamic</code> rationale.</li>
+          <li><strong>components.json</strong> — shadcn config: <code>radix-nova</code> style, RSC enabled, neutral base
+            color, CSS variables, lucide icons, standard <code>@/*</code> aliases.</li>
+          <li><strong>tsconfig.json</strong> — <code>strict</code>, <code>bundler</code> module resolution,
+            <code>@/* → ./src/*</code>.
+          </li>
+        </ul>
+      </section>
+
+      <!-- ===== 14. METRICS ===== -->
+      <section id="s14">
+        <div class="sec-head"><span class="idx">14</span>
+          <h2>Project Metrics</h2>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="v">26,175</div>
+            <div class="k">Total LOC</div>
+          </div>
+          <div class="stat">
+            <div class="v">18,694</div>
+            <div class="k">Components</div>
+          </div>
+          <div class="stat">
+            <div class="v">2,033</div>
+            <div class="k">Mock Data</div>
+          </div>
+          <div class="stat">
+            <div class="v">1,242</div>
+            <div class="k">Services</div>
+          </div>
+          <div class="stat">
+            <div class="v">999</div>
+            <div class="k">QA Scripts</div>
+          </div>
+          <div class="stat">
+            <div class="v">1,037</div>
+            <div class="k">App Routes</div>
+          </div>
+          <div class="stat">
+            <div class="v">843</div>
+            <div class="k">Lib</div>
+          </div>
+          <div class="stat">
+            <div class="v">437</div>
+            <div class="k">Type Definitions</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Area</th>
+                <th>Files</th>
+                <th>Lines</th>
+                <th>Share</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Components (all modules + UI + landing)</td>
+                <td>~130</td>
+                <td>18,694</td>
+                <td>71.4%</td>
+              </tr>
+              <tr>
+                <td>Mock dataset</td>
+                <td>6</td>
+                <td>2,033</td>
+                <td>7.8%</td>
+              </tr>
+              <tr>
+                <td>Services (12 + guards)</td>
+                <td>13</td>
+                <td>1,242</td>
+                <td>4.7%</td>
+              </tr>
+              <tr>
+                <td>QA automation scripts</td>
+                <td>4</td>
+                <td>999</td>
+                <td>3.8%</td>
+              </tr>
+              <tr>
+                <td>App Router (pages, layouts)</td>
+                <td>41</td>
+                <td>1,037</td>
+                <td>4.0%</td>
+              </tr>
+              <tr>
+                <td>Library (api, session, permissions, utils)</td>
+                <td>12</td>
+                <td>843</td>
+                <td>3.2%</td>
+              </tr>
+              <tr>
+                <td>Custom hooks</td>
+                <td>4</td>
+                <td>206</td>
+                <td>0.8%</td>
+              </tr>
+              <tr>
+                <td>Providers</td>
+                <td>4</td>
+                <td>191</td>
+                <td>0.7%</td>
+              </tr>
+              <tr>
+                <td>Constants (nav, routes, permissions, channels)</td>
+                <td>4</td>
+                <td>404</td>
+                <td>1.5%</td>
+              </tr>
+              <tr>
+                <td>Type definitions</td>
+                <td>1</td>
+                <td>437</td>
+                <td>1.7%</td>
+              </tr>
+              <tr>
+                <td>Zod validations</td>
+                <td>3</td>
+                <td>89</td>
+                <td>0.3%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>14.1 Feature coverage</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>Count</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Authenticated modules</td>
+                <td>23</td>
+              </tr>
+              <tr>
+                <td>Marketing pages</td>
+                <td>5 (landing, product, solutions, features, resources)</td>
+              </tr>
+              <tr>
+                <td>Auth pages</td>
+                <td>3 (login, forgot-password, reset-password)</td>
+              </tr>
+              <tr>
+                <td>Landing page sections</td>
+                <td>21</td>
+              </tr>
+              <tr>
+                <td>UI primitives</td>
+                <td>32</td>
+              </tr>
+              <tr>
+                <td>Domain types</td>
+                <td>40+</td>
+              </tr>
+              <tr>
+                <td>Permissions / groups / roles</td>
+                <td>55 / 21 / 6</td>
+              </tr>
+              <tr>
+                <td>REST endpoint definitions</td>
+                <td>24 across 14 resources</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== 15. DEPLOYMENT ===== -->
+      <section id="s15">
+        <div class="sec-head"><span class="idx">15</span>
+          <h2>Deployment</h2>
+        </div>
+        <ol class="numbered">
+          <li><strong>Build:</strong> <code>npm run build</code> produces an optimized production bundle via Turbopack.
+          </li>
+          <li><strong>Host:</strong> Vercel is the zero-config path (Next.js-native). Any Node host works via
+            <code>next start</code>.
+          </li>
+          <li><strong>Environment:</strong> set <code>NEXT_PUBLIC_API_URL</code> in the hosting dashboard once the
+            backend is live. Leaving it unset ships the working mock experience.</li>
+          <li><strong>Security note:</strong> the dev authorization probe (<code>window.__cxAssert</code>) is gated by
+            <code>NODE_ENV !== "production"</code> and never ships to production.
+          </li>
+          <li><strong>Backend contract:</strong> the Laravel API must mirror the service-layer rules — same permission
+            names, 401/403 semantics and data scoping — since the frontend already enforces them client-side.</li>
+        </ol>
+      </section>
+
+      <!-- ===== 16. ROADMAP ===== -->
+      <section id="s16">
+        <div class="sec-head"><span class="idx">16</span>
+          <h2>Roadmap &amp; Future Scope</h2>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <h4>PHASE 1 · DONE</h4>
+            <div class="tl-t">Complete frontend platform</div>
+            <p>23 modules, RBAC engine, design system, mock data, marketing site, automated QA.</p>
+          </div>
+          <div class="tl-item">
+            <h4>PHASE 2 · NEXT</h4>
+            <div class="tl-t">Laravel REST backend</div>
+            <p>Implement the 24 registered endpoints, JWT/session auth, and mirror the 55-permission RBAC model
+              server-side with data scoping.</p>
+          </div>
+          <div class="tl-item">
+            <h4>PHASE 3</h4>
+            <div class="tl-t">Real integrations</div>
+            <p>Email service provider + social publishing APIs, file storage for assets, and scheduled job execution for
+              campaigns.</p>
+          </div>
+          <div class="tl-item">
+            <h4>PHASE 4</h4>
+            <div class="tl-t">Intelligence</div>
+            <p>Expand the AI action cards into real recommendations, lead scoring models and anomaly detection on
+              campaign metrics.</p>
+          </div>
+          <div class="tl-item">
+            <h4>PHASE 5</h4>
+            <div class="tl-t">Scale &amp; polish</div>
+            <p>Server-side pagination for large datasets, E2E test suite in CI, i18n, and observability (error tracking
+              + analytics).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 17. CONCLUSION ===== -->
+      <section id="s17">
+        <div class="sec-head"><span class="idx">17</span>
+          <h2>Conclusion</h2>
+        </div>
+        <p>
+          CampaignX is delivered as a complete, coherent enterprise application rather than a collection
+          of screens. Its layered architecture — routes → containers → hooks → services → API client —
+          keeps concerns separated and makes the upcoming backend integration a configuration step, not
+          a rewrite.
+        </p>
+        <p>
+          The RBAC system is the standout engineering artefact: 55 permissions across 21 modules, 6 roles
+          with per-user overrides, data scoping for restricted roles, audit logging, and enforcement at
+          four independent layers — all verified by an automated Puppeteer test matrix that asserts the
+          <em>service layer</em> rejects unauthorized calls, not just the UI.
+        </p>
+        <p>
+          Combined with a 32-component design system, a typed data layer with dual mock/API modes,
+          animated role-aware dashboards and a polished public marketing site, CampaignX stands as a
+          production-grade foundation ready to be connected to its backend and taken to scale.
+        </p>
+      </section>
+
+      <!-- ===== 18. APPENDIX ===== -->
+      <section id="s18">
+        <div class="sec-head"><span class="idx">18</span>
+          <h2>Appendix</h2>
+        </div>
+
+        <h3>A. npm scripts</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Command</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>npm run dev</code></td>
+                <td>Start the dev server (Turbopack) on <code>http://localhost:3000</code></td>
+              </tr>
+              <tr>
+                <td><code>npm run build</code></td>
+                <td>Production build</td>
+              </tr>
+              <tr>
+                <td><code>npm run start</code></td>
+                <td>Serve the production build</td>
+              </tr>
+              <tr>
+                <td><code>npm run lint</code></td>
+                <td>Run ESLint</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>B. Key dependencies</h3>
+        <p>
+          next 16.4.0 · react 19.3.0 · react-dom 19.3.0 · typescript 5 · tailwindcss 4 ·
+          @tailwindcss/turbopack · shadcn 4.21.3 · radix-ui 1.7.0 · @tanstack/react-query 5.104.1 ·
+          @tanstack/react-table 9.2.6 · react-hook-form 7.89.0 · @hookform/resolvers 5.9.1 ·
+          zod 4.6.5 · recharts 3.8.0 · framer-motion 14.0.0 · gsap 3.15.0 · lucide-react 1.52.0 ·
+          next-themes 0.4.6 · sonner 2.0.8 · cmdk 1.1.1 · date-fns 4.4.0 · react-day-picker 10.0.2 ·
+          class-variance-authority 0.7.1 · clsx 2.1.1 · tailwind-merge 3.7.0 · tw-animate-css 1.4.0 ·
+          puppeteer-core 25.12.0 (dev)
+        </p>
+
+        <h3>C. Domain model (sample)</h3>
+        <p>
+          <code>User</code> · <code>Role</code> · <code>Campaign</code> · <code>CampaignMetricPoint</code> ·
+          <code>CompletionSlice</code> · <code>Lead</code> · <code>Contact</code> ·
+          <code>Organization</code> · <code>Task</code> · <code>CalendarEvent</code> ·
+          <code>ContentItem</code> · <code>Asset</code> · <code>EmailCampaign</code> ·
+          <code>SocialPost</code> · <code>Approval</code> · <code>AppNotification</code> ·
+          <code>AuditLog</code> · <code>Report</code> · <code>DashboardStat</code> ·
+          <code>TeamMember</code> · <code>ApiEnvelope&lt;T&gt;</code> — 40+ types in
+          <code>src/types/index.ts</code> (437 lines).
+        </p>
+
+        <h3>D. Demo accounts</h3>
+        <p>
+          The login screen includes a <strong>role picker</strong> for the demo, letting you sign in as
+          any of the 6 roles to experience the permission model first-hand. Each role sees a different
+          dashboard, sidebar and set of capabilities.
+        </p>
+      </section>
+
+      <footer>
+        <p><strong>CampaignX</strong> — Enterprise Campaign Management &amp; ERP Portal · Project Report</p>
+        <p>Generated October 2026 · Next.js 16.4 · React 19.3 · TypeScript · Tailwind CSS 4 · 26,175 LOC</p>
+        <p style="margin-top:8px">Use the <strong>Download PPT</strong> button to export this report as a PowerPoint
+          presentation, or <strong>Save as PDF</strong> for a printable copy.</p>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    /* ============================================================
+       Theme toggle
+       ============================================================ */
+    (function () {
+      const root = document.documentElement;
+      const saved = localStorage.getItem("cx-report-theme");
+      if (saved) root.setAttribute("data-theme", saved);
+      const label = document.querySelector("[data-theme-label]");
+      const sync = () => {
+        const dark = root.getAttribute("data-theme") === "dark";
+        if (label) label.textContent = dark ? "Light mode" : "Dark mode";
+      };
+      sync();
+      document.querySelectorAll("[data-theme-toggle]").forEach((b) =>
+        b.addEventListener("click", () => {
+          const dark = root.getAttribute("data-theme") === "dark";
+          const next = dark ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          localStorage.setItem("cx-report-theme", next);
+          sync();
+        })
+      );
+    })();
+
+    /* ============================================================
+       Scroll progress + TOC scroll-spy
+       ============================================================ */
+    (function () {
+      const bar = document.getElementById("progress");
+      const links = Array.from(document.querySelectorAll("nav.toc a"));
+      const sections = links
+        .map((a) => document.querySelector(a.getAttribute("href")))
+        .filter(Boolean);
+
+      const onScroll = () => {
+        const h = document.documentElement;
+        const max = h.scrollHeight - h.clientHeight;
+        bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+
+        let current = sections[0];
+        for (const s of sections) {
+          if (s.getBoundingClientRect().top <= 130) current = s;
+        }
+        links.forEach((a) =>
+          a.classList.toggle("active", a.getAttribute("href") === "#" + current.id)
+        );
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+    })();
+
+    /* ============================================================
+       Print
+       ============================================================ */
+    document.querySelectorAll("[data-print]").forEach((b) =>
+      b.addEventListener("click", () => window.print())
+    );
+
+    /* ============================================================
+       Toast helper
+       ============================================================ */
+    let toastTimer;
+    function toast(msg, ms) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), ms || 4200);
+    }
+
+    /* ============================================================
+       PPT generation (PptxGenJS, loaded on demand)
+       ============================================================ */
+    const PPTX_SRC = "https://cdn.jsdelivr.net/npm/pptxgenjs@3/dist/pptxgen.bundle.js";
+
+    function loadPptxGen() {
+      if (window.PptxGenJS) return Promise.resolve(window.PptxGenJS);
+      return new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = PPTX_SRC;
+        s.onload = () =>
+          window.PptxGenJS ? resolve(window.PptxGenJS) : reject(new Error("PptxGenJS global missing"));
+        s.onerror = () => reject(new Error("Could not load PptxGenJS from CDN"));
+        document.head.appendChild(s);
+      });
+    }
+
+    const C = {
+      brand: "6D28D9",
+      brand2: "8B5CF6",
+      accent: "0EA5E9",
+      ink: "14121F",
+      ink2: "46425C",
+      ink3: "7A7690",
+      bg: "F6F7FB",
+      soft: "EDE9FE",
+      line: "E6E4F2",
+      white: "FFFFFF",
+      green: "10B981",
+    };
+
+    function slideShell(pptx, title, subtitle) {
+      const s = pptx.addSlide();
+      s.background = { color: C.bg };
+      // accent bar
+      s.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 0.18, h: 5.63, fill: { color: C.brand } });
+      // header
+      s.addText(title, { x: 0.55, y: 0.32, w: 8.9, h: 0.55, fontSize: 25, bold: true, color: C.ink, fontFace: "Inter" });
+      if (subtitle) s.addText(subtitle, { x: 0.57, y: 0.86, w: 8.9, h: 0.35, fontSize: 12, color: C.ink3, fontFace: "Inter" });
+      s.addShape(pptx.ShapeType.line, { x: 0.55, y: 1.22, w: 9.1, h: 0, line: { color: C.line, width: 1.2 } });
+      // footer
+      s.addText("CampaignX · Project Report", { x: 0.55, y: 5.14, w: 5, h: 0.3, fontSize: 9, color: C.ink3, fontFace: "Inter" });
+      s.addText("© 2026", { x: 7.9, y: 5.14, w: 1.75, h: 0.3, fontSize: 9, color: C.ink3, align: "right", fontFace: "Inter" });
+      return s;
+    }
+
+    function addBullets(s, items, opts) {
+      const o = opts || {};
+      const rows = items.map((t) => ({
+        text: t,
+        options: {
+          bullet: { code: "2022", indent: 14 },
+          fontSize: o.fontSize || 14.5,
+          color: o.color || C.ink2,
+          paraSpaceAfter: o.gap == null ? 9 : o.gap,
+          fontFace: "Inter",
+          bold: !!o.bold,
+        },
+      }));
+      s.addText(rows, { x: o.x || 0.62, y: o.y || 1.5, w: o.w || 8.8, h: o.h || 3.4, valign: "top" });
+    }
+
+    function card(s, x, y, w, h, opts) {
+      s.addShape("roundRect", {
+        x, y, w, h, rectRadius: 0.06,
+        fill: { color: opts.fill || C.white },
+        line: { color: opts.line || C.line, width: 1 },
+        shadow: { type: "outer", color: "9CA3AF", opacity: 0.22, blur: 6, offset: 2, angle: 90 },
+      });
+      let ty = y + 0.16;
+      if (opts.title) {
+        s.addText(opts.title, { x: x + 0.18, y: ty, w: w - 0.36, h: 0.32, fontSize: opts.titleSize || 13.5, bold: true, color: opts.titleColor || C.brand, fontFace: "Inter" });
+        ty += 0.36;
+      }
+      if (opts.body) {
+        s.addText(opts.body, { x: x + 0.18, y: ty, w: w - 0.36, h: h - (ty - y) - 0.12, fontSize: opts.bodySize || 11.5, color: opts.bodyColor || C.ink2, fontFace: "Inter", valign: "top", lineSpacing: opts.lineSpacing || 15 });
+      }
+    }
+
+    function table(s, headers, rows, opts) {
+      const o = opts || {};
+      const head = headers.map((h) => ({
+        text: h,
+        options: { bold: true, color: C.white, fill: { color: C.brand }, fontSize: o.headSize || 11, fontFace: "Inter", align: "left" },
+      }));
+      const body = rows.map((r, i) =>
+        r.map((c, ci) => ({
+          text: String(c),
+          options: { color: ci === 0 ? C.ink : C.ink2, bold: ci === 0, fontSize: o.size || 10.5, fontFace: "Inter", fill: { color: i % 2 ? "F4F2FB" : C.white } },
+        }))
+      );
+      s.addTable([head, ...body], {
+        x: o.x || 0.62, y: o.y || 1.45, w: o.w || 8.8,
+        border: { type: "solid", pt: 0.75, color: C.line },
+        colW: o.colW, rowH: o.rowH || 0.32, valign: "middle", autoPage: false,
+      });
+    }
+
+    async function buildPptx() {
+      const PptxGenJS = await loadPptxGen();
+      const pptx = new PptxGenJS();
+      pptx.layout = "LAYOUT_16x9";
+      pptx.author = "CampaignX";
+      pptx.company = "CampaignX";
+      pptx.title = "CampaignX — Project Report";
+
+      /* ---- 1. Title ---- */
+      const t = pptx.addSlide();
+      t.background = { color: "4C1D95" };
+      t.addShape("rect", { x: 0, y: 0, w: 10, h: 5.63, fill: { color: "4C1D95" } });
+      t.addShape("ellipse", { x: 6.6, y: -1.6, w: 5.4, h: 5.4, fill: { color: "6D28D9", transparency: 45 } });
+      t.addShape("ellipse", { x: -1.4, y: 3.6, w: 4.6, h: 4.6, fill: { color: "0EA5E9", transparency: 60 } });
+      t.addText("PROJECT REPORT", { x: 0.75, y: 1.25, w: 8.5, h: 0.35, fontSize: 13, bold: true, color: "C4B5FD", charSpacing: 4, fontFace: "Inter" });
+      t.addText("CampaignX", { x: 0.72, y: 1.6, w: 8.6, h: 1.05, fontSize: 54, bold: true, color: C.white, fontFace: "Inter" });
+      t.addText("Enterprise Campaign Management & ERP Portal", { x: 0.75, y: 2.72, w: 8.4, h: 0.45, fontSize: 19, color: "EDE9FE", fontFace: "Inter" });
+      t.addText("Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · shadcn/ui · TanStack Query", { x: 0.75, y: 3.28, w: 8.4, h: 0.4, fontSize: 12.5, color: "C4B5FD", fontFace: "Inter" });
+      const chips = ["194 files", "26,175 LOC", "23 modules", "55 permissions", "6 roles", "32 UI primitives"];
+      chips.forEach((c, i) => {
+        const x = 0.75 + (i % 3) * 2.15;
+        const y = 3.95 + Math.floor(i / 3) * 0.52;
+        t.addShape("roundRect", { x, y, w: 2.0, h: 0.42, rectRadius: 0.06, fill: { color: "FFFFFF", transparency: 82 }, line: { color: "FFFFFF", transparency: 60, width: 0.75 } });
+        t.addText(c, { x, y, w: 2.0, h: 0.42, fontSize: 11, bold: true, color: C.white, align: "center", fontFace: "Inter" });
+      });
+      t.addText("October 2026", { x: 0.75, y: 5.02, w: 8.5, h: 0.3, fontSize: 11, color: "A78BFA", fontFace: "Inter" });
+
+      /* ---- 2. Agenda ---- */
+      const ag = slideShell(pptx, "Agenda", "What this report covers");
+      const agenda = [
+        ["01", "Executive Summary", "Snapshot of scope, scale and outcomes"],
+        ["02", "Project Overview", "Problem, objectives and scope"],
+        ["03", "Technology Stack", "Every framework and why it's used"],
+        ["04", "Architecture", "Layered design and request flow"],
+        ["05", "Feature Modules", "23 modules across 5 domains"],
+        ["06", "RBAC & Security", "55 permissions · 6 roles · 4 enforcement layers"],
+        ["07", "Data Layer", "Mock ⇄ API dual mode, caching strategy"],
+        ["08", "Design System & UX", "32 primitives, tokens, animations"],
+        ["09", "Testing & QA", "Puppeteer RBAC matrix, lint, strict TS"],
+        ["10", "Metrics · Roadmap · Deployment", "Numbers, next phases, go-live"],
+      ];
+      agenda.forEach((a, i) => {
+        const col = i < 5 ? 0 : 1;
+        const row = i % 5;
+        const x = 0.62 + col * 4.55;
+        const y = 1.42 + row * 0.72;
+        t2card(ag, x, y, 4.3, 0.62, a[0], a[1], a[2]);
+      });
+      function t2card(s, x, y, w, h, num, title, sub) {
+        s.addShape("roundRect", { x, y, w, h, rectRadius: 0.05, fill: { color: C.white }, line: { color: C.line, width: 1 } });
+        s.addText(num, { x: x + 0.12, y, w: 0.5, h, fontSize: 15, bold: true, color: C.brand, align: "center", valign: "middle", fontFace: "Inter" });
+        s.addText(title, { x: x + 0.62, y: y + 0.07, w: w - 0.75, h: 0.28, fontSize: 12.5, bold: true, color: C.ink, fontFace: "Inter" });
+        s.addText(sub, { x: x + 0.62, y: y + 0.32, w: w - 0.75, h: 0.24, fontSize: 9.5, color: C.ink3, fontFace: "Inter" });
+      }
+
+      /* ---- 3. Executive summary ---- */
+      const ex = slideShell(pptx, "Executive Summary", "A complete, backend-ready enterprise portal");
+      const kpis = [["194", "Source files"], ["26,175", "Lines of code"], ["23", "App modules"], ["55", "Permissions"]];
+      kpis.forEach((k, i) => {
+        const x = 0.62 + i * 2.28;
+        s2card(ex, x, 1.45, 2.12, 1.05, k[0], k[1]);
+      });
+      function s2card(s, x, y, w, h, v, k) {
+        s.addShape("roundRect", { x, y, w, h, rectRadius: 0.06, fill: { color: C.white }, line: { color: C.line, width: 1 } });
+        s.addText(v, { x, y: y + 0.13, w, h: 0.45, fontSize: 24, bold: true, color: C.brand, align: "center", fontFace: "Inter" });
+        s.addText(k, { x, y: y + 0.6, w, h: 0.3, fontSize: 10.5, color: C.ink3, align: "center", fontFace: "Inter" });
+      }
+      addBullets(ex, [
+        "Unifies the entire campaign lifecycle — planning, content, approvals, execution, leads, analytics and reporting — in one permission-aware workspace.",
+        "Runs today against a rich in-repo mock dataset; pointing it at a real REST backend is a single environment variable.",
+        "Authorization is enforced in the UI and the service layer with 401/403 semantics, mirroring what the future API must do.",
+        "Ships with 32 accessible UI primitives, animated role-aware dashboards, an audit trail and an automated Puppeteer test matrix.",
+      ], { y: 2.75, h: 2.2, fontSize: 13.5 });
+
+      /* ---- 4. Objectives ---- */
+      const ob = slideShell(pptx, "Objectives & Scope", "Why CampaignX exists");
+      card(ob, 0.62, 1.42, 4.3, 1.62, { title: "🎯 Single source of truth", body: "One workspace for campaigns, leads, contacts, organizations, tasks, content and channels — ending tool sprawl and duplicated effort." });
+      card(ob, 5.12, 1.42, 4.3, 1.62, { title: "🛡️ Security-first access", body: "RBAC enforced in the UI and the service layer, with per-user grants/revokes, data scoping and audit trails." });
+      card(ob, 0.62, 3.22, 4.3, 1.62, { title: "⚡ Instant, resilient UX", body: "TanStack Query caching, skeletons, simulated latency for honest loading states and animated dashboards." });
+      card(ob, 5.12, 3.22, 4.3, 1.62, { title: "🔌 Backend-ready", body: "Mock/API dual mode behind one typed API client — the Laravel backend plugs in via env only." });
+
+      /* ---- 5. Tech stack ---- */
+      const ts = slideShell(pptx, "Technology Stack", "Modern, type-safe and production-proven");
+      table(ts,
+        ["Layer", "Technology", "Version", "Role in CampaignX"],
+        [
+          ["Framework", "Next.js (App Router)", "16.4", "Routing, layouts, force-dynamic rendering, Turbopack"],
+          ["UI library", "React", "19.3", "Components, hooks, external-store session"],
+          ["Language", "TypeScript (strict)", "5.x", "End-to-end type safety, @/* path alias"],
+          ["Styling", "Tailwind CSS", "4.x", "CSS-first theme, semantic tokens"],
+          ["Components", "shadcn/ui + Radix", "4.21 / 1.7", "32 accessible primitives"],
+          ["Data", "TanStack Query", "5.104", "Caching, session-scoped keys, loading states"],
+          ["Tables", "TanStack Table", "9.2", "Headless tables: filter, sort, export"],
+          ["Forms", "RHF + Zod", "7.89 / 4.6", "Schema-validated auth, campaign, lead forms"],
+          ["Charts", "Recharts", "3.8", "Performance, analytics, sparklines"],
+          ["Motion", "Framer Motion + GSAP", "14 / 3.15", "Transitions, counters, scroll effects"],
+          ["QA", "Puppeteer-core", "25.12", "RBAC matrix + smoke automation"],
+        ],
+        { colW: [1.35, 2.15, 1.05, 4.25], size: 10, rowH: 0.3 });
+
+      /* ---- 6. Architecture ---- */
+      const ar = slideShell(pptx, "System Architecture", "Strict layering: components never fetch or check roles");
+      const layers = [
+        ["1 · Routes", "src/app/**", "Pages, route groups, layouts, loading states"],
+        ["2 · Containers", "src/components/<module>", "Feature pages composed from UI primitives"],
+        ["3 · Hooks", "src/hooks/**", "useCollection / useDashboard — user-scoped query keys"],
+        ["4 · Services", "src/services/**", "Authorization boundary, scoping, audit, mock/API branch"],
+        ["5 · API client", "src/lib/api/**", "Typed apiFetch, bearer token, ApiError, endpoint registry"],
+        ["6 · Mocks", "src/mocks/**", "In-memory dataset used when no API URL is set"],
+      ];
+      table(ar, ["Layer", "Location", "Responsibility"], layers, { colW: [1.55, 2.6, 4.65], y: 1.42, rowH: 0.36, size: 10.5 });
+      card(ar, 0.62, 4.0, 8.8, 0.95, { title: "Cross-cutting providers", body: "ThemeProvider → QueryProvider → AuthProvider → MotionConfig → TooltipProvider + Toaster, mounted once in the root layout. The session is an external store consumed via useSyncExternalStore.", bodySize: 11.5 });
+
+      /* ---- 7. Modules I ---- */
+      const m1 = slideShell(pptx, "Feature Modules — Pipeline, Work & Creative", "23 authenticated modules + marketing site + auth flows");
+      table(m1,
+        ["Domain", "Modules", "Highlights"],
+        [
+          ["Dashboard", "/dashboard", "Role-specific dashboards, KPIs, performance chart, alerts, AI action cards"],
+          ["Campaigns", "/campaigns, /campaigns/[id]", "Create dialog, status/budget/channels, detail metrics"],
+          ["Leads", "/leads", "Add-lead dialog, scoring, lifecycle statuses, source & owner"],
+          ["Contacts / Orgs", "/contacts, /organizations", "Directory with statuses; client/partner/prospect records"],
+          ["Tasks / Calendar", "/tasks, /calendar", "Status + priority workflows; month grid, events, reminders"],
+          ["Content", "/content", "5 content types with draft → review → approved → published"],
+          ["Assets", "/assets", "Image / video / document / brand library"],
+          ["Email / Social", "/email-campaigns, /social-media", "Scheduling, sending states, cross-channel publishing"],
+        ],
+        { colW: [1.6, 2.5, 4.7], rowH: 0.34, size: 10 });
+
+      /* ---- 8. Modules II ---- */
+      const m2 = slideShell(pptx, "Feature Modules — Insights & Administration", "Analytics, reporting, governance and platform administration");
+      table(m2,
+        ["Module", "Route", "Highlights"],
+        [
+          ["Analytics", "/analytics", "Channel & campaign performance, conversion metrics, sparklines"],
+          ["Reports", "/reports", "Report library by type with CSV export"],
+          ["Team", "/team", "Members, roles, workload, approval responsibilities"],
+          ["Approvals", "/approvals", "Queue for campaigns, content, budgets, assets"],
+          ["Notifications", "/notifications", "Typed notifications: lead, approval, task, budget, report"],
+          ["Users", "/users", "CRUD, status, role assignment, per-user grants/revokes"],
+          ["Roles / Permissions", "/roles, /permissions", "Role editor + full 55-permission matrix in 21 groups"],
+          ["Audit Logs", "/audit-logs", "Actor, action, module, record, timestamp, IP, status"],
+          ["Settings / Profile", "/settings, /profile", "Workspace config (admin only); user profile"],
+        ],
+        { colW: [1.8, 2.2, 4.8], rowH: 0.32, size: 10 });
+
+      /* ---- 9. RBAC roles ---- */
+      const rb = slideShell(pptx, "RBAC — Six Roles", "Every decision flows through one authorization engine");
+      table(rb,
+        ["Role", "Key", "Perms", "Notes"],
+        [
+          ["Super Admin", "super-admin", "55", "Full access; locked to full access as hierarchy root"],
+          ["Admin", "admin", "52", "Broad access; excludes roles.manage, users.delete, settings.update"],
+          ["Campaign Manager", "campaign-manager", "35", "Campaigns, teams, tasks; approvals + assign"],
+          ["Marketing Manager", "marketing-manager", "34", "Campaigns, content, channels, leads; email + social"],
+          ["Team Member", "team-member", "15", "Assigned records only — data-scoped in the service layer"],
+          ["Viewer", "viewer", "17", "Read-only across the workspace; no mutation buttons"],
+        ],
+        { colW: [1.75, 1.9, 0.7, 4.45], rowH: 0.36, size: 10.5 });
+      card(rb, 0.62, 3.9, 8.8, 1.05, { title: "Effective permissions = role permissions + user grants − user revokes", body: "Super Admin is locked to full access. Grants and revokes are per-user overrides, so an admin can fine-tune a single account without creating a new role. Permission sets are memoised as a Set for O(1) lookups during render.", bodySize: 11.5 });
+
+      /* ---- 10. Security layers ---- */
+      const sc = slideShell(pptx, "Security — Four Enforcement Layers", "Bypassing the UI is impossible");
+      card(sc, 0.62, 1.42, 4.3, 1.6, { title: "1 · Navigation", body: "Sidebar items carry a required permission and simply don't render without it." });
+      card(sc, 5.12, 1.42, 4.3, 1.6, { title: "2 · Route guard", body: "RequireAuth maps path → permission via ROUTE_RULES (longest prefix wins) and blocks direct URL access with a 403 state." });
+      card(sc, 0.62, 3.2, 4.3, 1.6, { title: "3 · UI conditionals", body: "<Can permission=\"…\"> hides mutation buttons from unauthorized users." });
+      card(sc, 5.12, 3.2, 4.3, 1.6, { title: "4 · Service layer", body: "Every service method calls requirePermission() / assertPermission() and throws ApiError 401/403 before touching data.", fill: "F5F3FF", line: "C4B5FD" });
+
+      /* ---- 11. Data layer ---- */
+      const dl = slideShell(pptx, "Data Layer & API Integration", "One env var switches the entire app between mock and live");
+      card(dl, 0.62, 1.42, 4.3, 1.55, { title: "🟣 Mock mode (default)", body: "NEXT_PUBLIC_API_URL unset → serves the in-repo dataset with simulated latency (150–650 ms) so loading states stay honest. The frontend is 100% usable today." });
+      card(dl, 5.12, 1.42, 4.3, 1.55, { title: "🔵 API mode", body: "Env var set → all calls flow through apiFetch with bearer auth, JSON handling and typed ApiError status codes. No component changes required." });
+      card(dl, 0.62, 3.15, 4.3, 1.7, { title: "Mock dataset", body: "20 users · 48 pipeline records · 26 ops records across 5 modules (dashboard, people, pipeline, channels, ops)." });
+      card(dl, 5.12, 3.15, 4.3, 1.7, { title: "Caching strategy", body: "useCollection appends [userId, role] to every query key; the QueryProvider clears the cache on session change — no cross-user data leakage." });
+
+      /* ---- 12. Design system ---- */
+      const ds = slideShell(pptx, "Design System & UX", "32 accessible primitives on Tailwind CSS 4");
+      card(ds, 0.62, 1.42, 4.3, 1.7, { title: "Component inventory", body: "accordion · alert · alert-dialog · avatar · badge · breadcrumb · button · calendar · card · chart · checkbox · collapsible · command · dialog · dropdown-menu · input · input-group · label · popover · progress · radio-group · scroll-area · select · separator · sheet · skeleton · sonner · switch · table · tabs · textarea · tooltip", bodySize: 10 });
+      card(ds, 5.12, 1.42, 4.3, 1.7, { title: "Semantic tokens", body: "--success / --warning / --danger / --info (+foregrounds), --surface, layered card shadows, a radius scale derived from one variable, and cx-float / cx-pulse-soft keyframes." });
+      card(ds, 0.62, 3.3, 4.3, 1.6, { title: "Reusable patterns", body: "data-table + table factory (search, filter, sort, pagination, CSV export), PageHeader, page states, skeletons, StatusBadge, UserChip, chart wrapper, ⌘K command palette." });
+      card(ds, 5.12, 3.3, 4.3, 1.6, { title: "Accessibility & motion", body: "Radix ARIA + focus traps, global reducedMotion=\"user\", Framer Motion transitions, GSAP scroll effects on marketing, animated KPI counters, sonner toasts." });
+
+      /* ---- 13. Testing ---- */
+      const qa = slideShell(pptx, "Testing & Quality Assurance", "4 Puppeteer scripts · 999 lines · strict TypeScript");
+      table(qa,
+        ["Script", "Purpose"],
+        [
+          ["rbac-test.mjs", "Role matrix: login, dashboards, sidebar, 403s, scoping, palette, service-layer checks, 401 redirect"],
+          ["rbac-admin-flows.mjs", "User CRUD, role editing, permission grants/revokes, audit-log verification"],
+          ["smoke.mjs", "Every route renders without console errors"],
+          ["debug.mjs", "Dev debugging harness for live-session inspection"],
+        ],
+        { colW: [2.5, 6.3], rowH: 0.42, size: 10.5 });
+      card(qa, 0.62, 3.55, 8.8, 1.35, { title: "Also enforced", body: "ESLint 9 with eslint-config-next · Strict TypeScript (strict: true) across 26k+ lines · Zod schemas validating auth, campaign and lead inputs at the form boundary · dev-only probe asserts the service layer rejects unauthorized calls.", bodySize: 11.5 });
+
+      /* ---- 14. Metrics ---- */
+      const me = slideShell(pptx, "Project Metrics", "Where the 26,175 lines live");
+      table(me,
+        ["Area", "Files", "Lines", "Share"],
+        [
+          ["Components (modules + UI + landing)", "~130", "18,694", "71.4%"],
+          ["Mock dataset", "6", "2,033", "7.8%"],
+          ["Services (12 + guards)", "13", "1,242", "4.7%"],
+          ["QA automation scripts", "4", "999", "3.8%"],
+          ["App Router (pages, layouts)", "41", "1,037", "4.0%"],
+          ["Library (api, session, permissions)", "12", "843", "3.2%"],
+          ["Types · Constants · Hooks · Providers · Validations", "16", "1,327", "5.1%"],
+        ],
+        { colW: [4.4, 1.1, 1.6, 1.7], rowH: 0.36, size: 11 });
+      card(me, 0.62, 4.15, 8.8, 0.8, { title: "Coverage", body: "23 authenticated modules · 5 marketing pages · 3 auth pages · 21 landing sections · 32 UI primitives · 40+ domain types · 24 REST endpoints across 14 resources.", bodySize: 11.5 });
+
+      /* ---- 15. Roadmap ---- */
+      const rm = slideShell(pptx, "Roadmap & Future Scope", "From delivered frontend to scaled platform");
+      const phases = [
+        ["PHASE 1 · DONE", "Complete frontend platform", "23 modules, RBAC engine, design system, mock data, marketing site, automated QA"],
+        ["PHASE 2 · NEXT", "Laravel REST backend", "24 endpoints, JWT/session auth, mirror the 55-permission model server-side"],
+        ["PHASE 3", "Real integrations", "Email + social providers, asset storage, scheduled campaign jobs"],
+        ["PHASE 4", "Intelligence", "AI action cards → real recommendations, lead scoring, anomaly detection"],
+        ["PHASE 5", "Scale & polish", "Server-side pagination, CI E2E suite, i18n, observability"],
+      ];
+      phases.forEach((p, i) => {
+        const y = 1.42 + i * 0.72;
+        rm.addShape("ellipse", { x: 0.72, y: y + 0.16, w: 0.18, h: 0.18, fill: { color: i === 0 ? C.green : C.brand } });
+        if (i < phases.length - 1) rm.addShape("line", { x: 0.805, y: y + 0.34, w: 0, h: 0.56, line: { color: C.line, width: 2 } });
+        rm.addText(p[0], { x: 1.12, y: y + 0.02, w: 2.4, h: 0.26, fontSize: 9.5, bold: true, color: i === 0 ? C.green : C.brand, fontFace: "Inter" });
+        rm.addText(p[1], { x: 1.12, y: y + 0.24, w: 3.4, h: 0.3, fontSize: 13, bold: true, color: C.ink, fontFace: "Inter" });
+        rm.addText(p[2], { x: 4.55, y: y + 0.08, w: 5.0, h: 0.5, fontSize: 10.5, color: C.ink2, fontFace: "Inter", valign: "middle" });
+      });
+
+      /* ---- 16. Deployment ---- */
+      const dp = slideShell(pptx, "Deployment & Go-Live", "Ready to ship today, ready to connect tomorrow");
+      addBullets(dp, [
+        "Build: npm run build produces an optimized Turbopack production bundle.",
+        "Host: Vercel is the zero-config path; any Node host works via next start.",
+        "Environment: set NEXT_PUBLIC_API_URL once the backend is live — leave unset to ship the working mock experience.",
+        "Security: the dev authorization probe is gated by NODE_ENV and never ships to production.",
+        "Backend contract: the API must mirror the service-layer rules — same permission names, 401/403 semantics and data scoping.",
+      ], { y: 1.55, h: 3.2, fontSize: 14 });
+
+      /* ---- 17. Closing ---- */
+      const cl = pptx.addSlide();
+      cl.background = { color: "4C1D95" };
+      cl.addShape("ellipse", { x: 7.0, y: 3.2, w: 4.8, h: 4.8, fill: { color: "6D28D9", transparency: 45 } });
+      cl.addShape("ellipse", { x: -1.6, y: -1.8, w: 4.6, h: 4.6, fill: { color: "0EA5E9", transparency: 60 } });
+      cl.addText("Thank You", { x: 0.75, y: 1.75, w: 8.5, h: 0.95, fontSize: 46, bold: true, color: C.white, fontFace: "Inter" });
+      cl.addText("CampaignX — Enterprise Campaign Management & ERP Portal", { x: 0.78, y: 2.75, w: 8.4, h: 0.4, fontSize: 16, color: "EDE9FE", fontFace: "Inter" });
+      cl.addText("Questions & discussion welcome.", { x: 0.78, y: 3.2, w: 8.4, h: 0.35, fontSize: 13, color: "C4B5FD", fontFace: "Inter" });
+
+      await pptx.writeFile({ fileName: "CampaignX-Project-Report.pptx" });
+    }
+
+    document.querySelectorAll("[data-ppt]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const original = btn.innerHTML;
+        const buttons = document.querySelectorAll("[data-ppt]");
+        buttons.forEach((b) => { b.disabled = true; });
+        const label = btn.querySelector("svg") ? null : btn;
+        toast("Generating PowerPoint… loading PptxGenJS", 6000);
+        try {
+          await buildPptx();
+          toast("✅  CampaignX-Project-Report.pptx downloaded (17 slides)", 6000);
+        } catch (err) {
+          console.error(err);
+          toast("⚠️  PPT generation needs internet (CDN). Use “Save as PDF” instead, or retry online.", 8000);
+        } finally {
+          buttons.forEach((b) => { b.disabled = false; b.innerHTML = original; });
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

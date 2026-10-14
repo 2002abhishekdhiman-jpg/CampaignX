@@ -1,0 +1,35 @@
+/** All backend routes in one place — swap BASE URL via env only. */
+export const ENDPOINTS = {
+  auth: {
+    login: "/api/auth/login",
+    logout: "/api/auth/logout",
+    me: "/api/auth/me",
+    forgotPassword: "/api/auth/forgot-password",
+    resetPassword: "/api/auth/reset-password",
+  },
+  dashboard: {
+    stats: "/api/dashboard/stats",
+    performance: "/api/dashboard/performance",
+    activities: "/api/dashboard/activities",
+  },
+  campaigns: {
+    list: "/api/campaigns",
+    byId: (id: string) => `/api/campaigns/${id}`,
+  },
+  leads: { list: "/api/leads" },
+  contacts: { list: "/api/contacts" },
+  organizations: { list: "/api/organizations" },
+  tasks: { list: "/api/tasks" },
+  content: { list: "/api/content" },
+  assets: { list: "/api/assets" },
+  emailCampaigns: { list: "/api/email-campaigns" },
+  socialPosts: { list: "/api/social-posts" },
+  analytics: { overview: "/api/analytics/overview" },
+  reports: { list: "/api/reports" },
+  team: { list: "/api/team" },
+  approvals: { list: "/api/approvals" },
+  notifications: { list: "/api/notifications" },
+  users: { list: "/api/users" },
+  roles: { list: "/api/roles" },
+  auditLogs: { list: "/api/audit-logs" },
+} as const;

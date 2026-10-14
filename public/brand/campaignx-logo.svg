@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" fill="none" role="img" aria-label="CampaignX — ERP · Plan · Execute · Grow">
+  <defs>
+    <linearGradient id="cxgl" x1="4" y1="6" x2="60" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+  <!-- CX symbol -->
+  <g transform="translate(0 6) scale(0.8125)">
+    <g stroke="url(#cxgl)" stroke-width="8.5" stroke-linecap="round" fill="none">
+      <path d="M36.3 20.7 A16 16 0 1 0 36.3 43.3"/>
+      <path d="M37.5 19 L54.5 45"/>
+      <path d="M54.5 19 L37.5 45"/>
+    </g>
+  </g>
+  <!-- Wordmark -->
+  <text x="64" y="35" font-family="Geist, Inter, ui-sans-serif, system-ui, sans-serif" font-size="30" font-weight="700" letter-spacing="-0.5" fill="#101A2E">CampaignX</text>
+  <!-- Tagline -->
+  <text x="65" y="53" font-family="Geist, Inter, ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="600" letter-spacing="2.6" fill="#64748B">ERP · PLAN · EXECUTE · GROW</text>
+</svg>
